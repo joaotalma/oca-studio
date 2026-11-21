@@ -1,0 +1,26 @@
+{
+ "n": 7,
+ "texto": "Vendi cinco. Comi cinco.",
+ "palavras": [
+  {
+   "palavra": "Vendi",
+   "ini": 0.16,
+   "fim": 0.56
+  },
+  {
+   "palavra": "cinco.",
+   "ini": 0.72,
+   "fim": 1.56
+  },
+  {
+   "palavra": "Comi",
+   "ini": 1.92,
+   "fim": 2.24
+  },
+  {
+   "palavra": "cinco.",
+   "ini": 2.48,
+   "fim": 3.28
+  }
+ ]
+}

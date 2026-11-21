@@ -1,0 +1,56 @@
+{
+ "n": 6,
+ "texto": "Cliente quis pagar no Pix. Meu QR code era desenho.",
+ "palavras": [
+  {
+   "palavra": "Cliente",
+   "ini": 0.08,
+   "fim": 0.56
+  },
+  {
+   "palavra": "quis",
+   "ini": 0.64,
+   "fim": 0.8
+  },
+  {
+   "palavra": "pagar",
+   "ini": 0.88,
+   "fim": 1.12
+  },
+  {
+   "palavra": "no",
+   "ini": 1.2,
+   "fim": 1.28
+  },
+  {
+   "palavra": "Pix.",
+   "ini": 1.36,
+   "fim": 2.12
+  },
+  {
+   "palavra": "Meu",
+   "ini": 2.48,
+   "fim": 2.64
+  },
+  {
+   "palavra": "QR",
+   "ini": 2.68,
+   "fim": 2.96
+  },
+  {
+   "palavra": "code",
+   "ini": 3.12,
+   "fim": 3.28
+  },
+  {
+   "palavra": "era",
+   "ini": 3.36,
+   "fim": 3.44
+  },
+  {
+   "palavra": "desenho.",
+   "ini": 3.56,
+   "fim": 4.4
+  }
+ ]
+}

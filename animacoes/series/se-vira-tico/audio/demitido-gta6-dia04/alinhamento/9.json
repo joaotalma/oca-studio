@@ -1,0 +1,111 @@
+{
+ "n": 9,
+ "texto": "Hora de contar o dia. Quinze reais. Menos os treze e vinte da paçoca. Lucro: um real e oitenta. Arredondando, dois.",
+ "palavras": [
+  {
+   "palavra": "Hora",
+   "ini": 0.16,
+   "fim": 0.4
+  },
+  {
+   "palavra": "de",
+   "ini": 0.44,
+   "fim": 0.48
+  },
+  {
+   "palavra": "contar",
+   "ini": 0.56,
+   "fim": 0.88
+  },
+  {
+   "palavra": "o",
+   "ini": 0.92,
+   "fim": 0.96
+  },
+  {
+   "palavra": "dia.",
+   "ini": 1.04,
+   "fim": 1.72
+  },
+  {
+   "palavra": "Quinze",
+   "ini": 2,
+   "fim": 2.24
+  },
+  {
+   "palavra": "reais.",
+   "ini": 2.32,
+   "fim": 3.08
+  },
+  {
+   "palavra": "Menos",
+   "ini": 3.28,
+   "fim": 3.52
+  },
+  {
+   "palavra": "os",
+   "ini": 3.6,
+   "fim": 3.68
+  },
+  {
+   "palavra": "treze",
+   "ini": 3.76,
+   "fim": 4
+  },
+  {
+   "palavra": "e",
+   "ini": 4.08,
+   "fim": 4.16
+  },
+  {
+   "palavra": "vinte",
+   "ini": 4.2,
+   "fim": 4.4
+  },
+  {
+   "palavra": "da",
+   "ini": 4.48,
+   "fim": 4.56
+  },
+  {
+   "palavra": "paçoca.",
+   "ini": 4.64,
+   "fim": 5.48
+  },
+  {
+   "palavra": "Lucro:",
+   "ini": 6.016,
+   "fim": 6.48
+  },
+  {
+   "palavra": "um",
+   "ini": 6.64,
+   "fim": 6.72
+  },
+  {
+   "palavra": "real",
+   "ini": 6.8,
+   "fim": 7.04
+  },
+  {
+   "palavra": "e",
+   "ini": 7.08,
+   "fim": 7.12
+  },
+  {
+   "palavra": "oitenta.",
+   "ini": 7.24,
+   "fim": 7.96
+  },
+  {
+   "palavra": "Arredondando,",
+   "ini": 8.24,
+   "fim": 9.2
+  },
+  {
+   "palavra": "dois.",
+   "ini": 9.36,
+   "fim": 10.08
+  }
+ ]
+}

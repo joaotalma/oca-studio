@@ -1,0 +1,106 @@
+{
+ "n": 12,
+ "texto": "Já que vocês vão me ajudar, vocês decidem o que eu faço amanhã. O comentário mais criativo vira o plano.",
+ "palavras": [
+  {
+   "palavra": "Já",
+   "ini": 0.08,
+   "fim": 0.2
+  },
+  {
+   "palavra": "que",
+   "ini": 0.24,
+   "fim": 0.32
+  },
+  {
+   "palavra": "vocês",
+   "ini": 0.36,
+   "fim": 0.64
+  },
+  {
+   "palavra": "vão",
+   "ini": 0.68,
+   "fim": 0.76
+  },
+  {
+   "palavra": "me",
+   "ini": 0.8,
+   "fim": 0.88
+  },
+  {
+   "palavra": "ajudar,",
+   "ini": 0.92,
+   "fim": 1.52
+  },
+  {
+   "palavra": "vocês",
+   "ini": 1.68,
+   "fim": 2.08
+  },
+  {
+   "palavra": "decidem",
+   "ini": 2.16,
+   "fim": 2.64
+  },
+  {
+   "palavra": "o",
+   "ini": 2.68,
+   "fim": 2.72
+  },
+  {
+   "palavra": "que",
+   "ini": 2.76,
+   "fim": 2.8
+  },
+  {
+   "palavra": "eu",
+   "ini": 2.84,
+   "fim": 2.88
+  },
+  {
+   "palavra": "faço",
+   "ini": 2.96,
+   "fim": 3.12
+  },
+  {
+   "palavra": "amanhã.",
+   "ini": 3.2,
+   "fim": 3.72
+  },
+  {
+   "palavra": "O",
+   "ini": 3.987,
+   "fim": 4
+  },
+  {
+   "palavra": "comentário",
+   "ini": 4.08,
+   "fim": 4.56
+  },
+  {
+   "palavra": "mais",
+   "ini": 4.64,
+   "fim": 4.88
+  },
+  {
+   "palavra": "criativo",
+   "ini": 4.96,
+   "fim": 5.52
+  },
+  {
+   "palavra": "vira",
+   "ini": 5.6,
+   "fim": 5.76
+  },
+  {
+   "palavra": "o",
+   "ini": 5.84,
+   "fim": 5.92
+  },
+  {
+   "palavra": "plano.",
+   "ini": 5.96,
+   "fim": 6.48
+  }
+ ]
+}

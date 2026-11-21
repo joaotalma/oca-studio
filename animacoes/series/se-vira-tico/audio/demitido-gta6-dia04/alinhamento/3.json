@@ -1,0 +1,26 @@
+{
+ "n": 3,
+ "texto": "Onze paçocas. Saldo: zero.",
+ "palavras": [
+  {
+   "palavra": "Onze",
+   "ini": 0.08,
+   "fim": 0.32
+  },
+  {
+   "palavra": "paçocas.",
+   "ini": 0.48,
+   "fim": 1.48
+  },
+  {
+   "palavra": "Saldo:",
+   "ini": 1.76,
+   "fim": 2.48
+  },
+  {
+   "palavra": "zero.",
+   "ini": 2.72,
+   "fim": 3.36
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "n": 10,
+ "texto": "Falta muito pro GTA 6. Eu preciso da ajuda de vocês. Cada curtida vale um real. Cada seguidor, cinco. Cada compartilhamento, quinze.",
+ "palavras": [
+  {
+   "palavra": "Falta",
+   "ini": 0.08,
+   "fim": 0.4
+  },
+  {
+   "palavra": "muito",
+   "ini": 0.56,
+   "fim": 0.96
+  },
+  {
+   "palavra": "pro",
+   "ini": 1.04,
+   "fim": 1.12
+  },
+  {
+   "palavra": "GTA",
+   "ini": 1.16,
+   "fim": 1.52
+  },
+  {
+   "palavra": "6.",
+   "ini": 1.6,
+   "fim": 2.24
+  },
+  {
+   "palavra": "Eu",
+   "ini": 2.48,
+   "fim": 2.56
+  },
+  {
+   "palavra": "preciso",
+   "ini": 2.64,
+   "fim": 3.12
+  },
+  {
+   "palavra": "da",
+   "ini": 3.16,
+   "fim": 3.2
+  },
+  {
+   "palavra": "ajuda",
+   "ini": 3.28,
+   "fim": 3.52
+  },
+  {
+   "palavra": "de",
+   "ini": 3.56,
+   "fim": 3.6
+  },
+  {
+   "palavra": "vocês.",
+   "ini": 3.64,
+   "fim": 4.44
+  },
+  {
+   "palavra": "Cada",
+   "ini": 4.704,
+   "fim": 4.88
+  },
+  {
+   "palavra": "curtida",
+   "ini": 4.96,
+   "fim": 5.44
+  },
+  {
+   "palavra": "vale",
+   "ini": 5.52,
+   "fim": 5.68
+  },
+  {
+   "palavra": "um",
+   "ini": 5.76,
+   "fim": 5.84
+  },
+  {
+   "palavra": "real.",
+   "ini": 6.04,
+   "fim": 6.44
+  },
+  {
+   "palavra": "Cada",
+   "ini": 6.64,
+   "fim": 6.8
+  },
+  {
+   "palavra": "seguidor,",
+   "ini": 6.88,
+   "fim": 7.6
+  },
+  {
+   "palavra": "cinco.",
+   "ini": 7.68,
+   "fim": 8.4
+  },
+  {
+   "palavra": "Cada",
+   "ini": 8.453,
+   "fim": 8.56
+  },
+  {
+   "palavra": "compartilhamento,",
+   "ini": 8.64,
+   "fim": 9.76
+  },
+  {
+   "palavra": "quinze.",
+   "ini": 9.88,
+   "fim": 10.4
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "n": 2,
+ "texto": "Gastei os treze em paçoca. Vou vender pra comprar o jogo. Defeito do plano: eu como uma a cada venda.",
+ "palavras": [
+  {
+   "palavra": "Gastei",
+   "ini": 0.08,
+   "fim": 0.44
+  },
+  {
+   "palavra": "os",
+   "ini": 0.48,
+   "fim": 0.72
+  },
+  {
+   "palavra": "treze",
+   "ini": 0.8,
+   "fim": 1.04
+  },
+  {
+   "palavra": "em",
+   "ini": 1.12,
+   "fim": 1.2
+  },
+  {
+   "palavra": "paçoca.",
+   "ini": 1.32,
+   "fim": 2.16
+  },
+  {
+   "palavra": "Vou",
+   "ini": 2.24,
+   "fim": 2.32
+  },
+  {
+   "palavra": "vender",
+   "ini": 2.4,
+   "fim": 2.64
+  },
+  {
+   "palavra": "pra",
+   "ini": 2.72,
+   "fim": 2.8
+  },
+  {
+   "palavra": "comprar",
+   "ini": 2.88,
+   "fim": 3.04
+  },
+  {
+   "palavra": "o",
+   "ini": 3.12,
+   "fim": 3.2
+  },
+  {
+   "palavra": "jogo.",
+   "ini": 3.24,
+   "fim": 4
+  },
+  {
+   "palavra": "Defeito",
+   "ini": 4.08,
+   "fim": 4.48
+  },
+  {
+   "palavra": "do",
+   "ini": 4.56,
+   "fim": 4.64
+  },
+  {
+   "palavra": "plano:",
+   "ini": 4.68,
+   "fim": 5.52
+  },
+  {
+   "palavra": "eu",
+   "ini": 5.6,
+   "fim": 5.76
+  },
+  {
+   "palavra": "como",
+   "ini": 5.88,
+   "fim": 6
+  },
+  {
+   "palavra": "uma",
+   "ini": 6.08,
+   "fim": 6.32
+  },
+  {
+   "palavra": "a",
+   "ini": 6.347,
+   "fim": 6.373
+  },
+  {
+   "palavra": "cada",
+   "ini": 6.4,
+   "fim": 6.64
+  },
+  {
+   "palavra": "venda.",
+   "ini": 6.72,
+   "fim": 7.36
+  }
+ ]
+}

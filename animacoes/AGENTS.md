@@ -2,7 +2,7 @@
 
 Responda ao João em português do Brasil. Produção organizada em quatro áreas: `series/`, `entregas/`, `motor/` e `docs/`.
 
-- Leia `docs/APRENDIZADOS.md` antes de escrever, produzir ou revisar. Método em `docs/METODO.md`, direitos em `docs/DIREITOS.md`, direção em `docs/DIRECAO-VISUAL.md` e pendências em `docs/PLANO.md`.
+- Leia `docs/APRENDIZADOS.md` antes de escrever, produzir ou revisar. **Prioridade nº 1 (João, 18/11/2026): os primeiros segundos.** Os vídeos travam em cerca de 1,3 mil views por causa da saída nos 3 primeiros segundos; escreva e revise a abertura antes de tudo (seção 0 do APRENDIZADOS). Método em `docs/METODO.md`, direitos em `docs/DIREITOS.md`, direção em `docs/DIRECAO-VISUAL.md` e pendências em `docs/PLANO.md`.
 - Motor único em `motor/`; templates em `motor/templates/`. Mistérios e Filmes usam `bash motor/montar.sh series/<serie>/roteiros/<slug>`, a partir de animacoes/. Escolher explicitamente a versão aprovada do roteiro.
 - Se Vira, Tico tem instruções próprias em `series/se-vira-tico/AGENTS.md`. A T1 termina no EP6. O spin-off está em `series/se-vira-tico/demitido-gta6/`.
 - Instruções canônicas em `docs/FLUXOS.md` e `series/se-vira-tico/docs/PRODUCAO.md`. `.agents` e `.claude` contêm apenas entradas geradas. Edite a fonte e rode `npm run instrucoes`; nunca mantenha duas versões manuais.

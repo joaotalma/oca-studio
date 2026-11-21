@@ -8,6 +8,27 @@ Estudo feito em 2026-11-12, a pedido do João, comparando o que os agentes entre
 
 **Releia antes de escrever, produzir ou revisar qualquer vídeo.** Os erros miúdos de desenho do Tico continuam no `erros.md` dele, que é mais detalhado. Aqui fica o padrão por trás deles.
 
+## 0. Regra prioritária: os primeiros segundos (decisão do João, 18/11/2026)
+
+**Premissa de trabalho do João:** os vídeos não passam de cerca de 1,3 mil views em média porque falham no teste inicial de distribuição do Instagram, e a causa é o público sair nos primeiros 3 segundos. Os segundos iniciais são o **gargalo nº 1**. Todo roteiro e todo vídeo novo é avaliado primeiro pela abertura (0 a 3 s e 3 a 10 s), antes de qualquer outra qualidade de história, imagem ou som.
+
+**Dados que sustentam** (Instagram Insights do spin-off "Demitido antes do GTA", Dias 1 a 4, informados pelo João em 16 e 18/11/2026): skip rate de 27,8% a 38,6%; nos Dias 2 a 4, de 58 a 63% saem até os 10 s (Dia 1: 48%); depois dos 10 s as curvas ficam paralelas. Detalhes em `series/se-vira-tico/demitido-gta6/METRICAS.md` e `docs/LICOES-METRICAS-DEMITIDO-GTA.md`.
+
+**Leitura do João sobre o Dia 1 (18/11/2026):** o skip rate de 27,8%, o melhor da série, **ainda não é bom o bastante** para passar no teste, e por isso o vídeo também parou em 1.776 views. Ou seja, melhorar em relação ao Dia 1 é o mínimo, não a meta final. "Abaixo do típico" do painel não significa "suficiente para a distribuição crescer".
+
+**O que continua desconhecido:** o limiar real de skip rate que faz o Instagram expandir a entrega não foi confirmado em fonte oficial (`AGENTS.md`: confirmar regras de plataforma antes de decidir). Só os testes mostram onde o alcance sai do teto. Por isso a meta abaixo é relativa ao Dia 1, e não um valor garantido. Seguir medindo também envios e tempo assistido.
+
+**Método de trabalho (aprovado pelo João em 18/11/2026):** `docs/METODO-RETENCAO.md` (abertura primeiro, livro-caixa de retenção por blocos de 5 s, pico aos ~70%, sem pedido no vídeo, pré-teste e registro).
+
+**O que fazer em todo roteiro:**
+1. **Escrever e revisar a abertura primeiro.** O roteiro traz a abertura (0 a 10 s) destacada, com fala, texto na tela e ação do quadro 0.
+2. **Primeira frase = premissa com causa,** entendível por quem nunca viu a conta, sem som (o texto na tela repete a causa) e com voz limpa, sem filtro abafado.
+3. **Primeira piada ou virada até ~8 s.**
+4. **Nada de continuidade falada nos primeiros 10 s** ("ontem", "vocês escolheram", "como no episódio passado"). Recap só na legenda ou em cartão pequeno.
+5. **Sem título, tela de leitura, logo ou apresentação antes da ação.** Frase longa de abertura (mais de ~5 s) conta como risco.
+6. **Sem pedido ao público no meio do vídeo.** Nos quatro episódios do GTA a maior queda coincidiu com um pedido.
+7. **Registrar em cada vídeo:** skip rate, retenção em 3 s e em 10 s (24 h e 72 h), hipótese da abertura e a única variável mudada. Referência do Dia 1 (o melhor, mas insuficiente): skip rate 27,8% e 52% aos 10 s. Meta provisória: skip rate **abaixo de ~25%** (Dia 1 menos 3 pp de ruído) e retenção em 10 s acima de ~55%. Se o alcance continuar travado mesmo assim, baixar mais; o limiar real é desconhecido. Diferença dentro de ±3 pp é ruído.
+
 ## 1. Antes e depois, episódio por episódio
 
 | Onde | O que o agente fez | O que o João pediu ou ajustou | A lógica |
@@ -74,6 +95,7 @@ Fonte e análise: `docs/referencias/temporada-viral-metodo.md`.
 
 ## 4. Antes de mostrar qualquer coisa ao João
 
+- [ ] **Abertura (seção 0):** a causa está nos primeiros 3 s, funciona sem som, a primeira piada vem até ~8 s e não há recap nem pedido nos primeiros 10 s?
 - [ ] A primeira frase faz sentido para quem nunca viu? Há fala em até 0,5 s?
 - [ ] O que está em jogo é emocional e de alguém?
 - [ ] Cada cena causa a próxima? O personagem decide o clímax? O voto nasce do clímax?
