@@ -1,0 +1,86 @@
+{
+ "n": 8,
+ "texto": "O tio Jão devolveu o controle. Agora ele tem acelerador de moto. E cheira a gasolina.",
+ "palavras": [
+  {
+   "palavra": "O",
+   "ini": 0.16,
+   "fim": 0.24
+  },
+  {
+   "palavra": "tio",
+   "ini": 0.4,
+   "fim": 0.56
+  },
+  {
+   "palavra": "Jão",
+   "ini": 0.64,
+   "fim": 0.88
+  },
+  {
+   "palavra": "devolveu",
+   "ini": 0.96,
+   "fim": 1.307
+  },
+  {
+   "palavra": "o",
+   "ini": 1.333,
+   "fim": 1.36
+  },
+  {
+   "palavra": "controle.",
+   "ini": 1.44,
+   "fim": 2.2
+  },
+  {
+   "palavra": "Agora",
+   "ini": 2.48,
+   "fim": 2.76
+  },
+  {
+   "palavra": "ele",
+   "ini": 2.8,
+   "fim": 2.96
+  },
+  {
+   "palavra": "tem",
+   "ini": 3,
+   "fim": 3.04
+  },
+  {
+   "palavra": "acelerador",
+   "ini": 3.12,
+   "fim": 3.68
+  },
+  {
+   "palavra": "de",
+   "ini": 3.72,
+   "fim": 3.76
+  },
+  {
+   "palavra": "moto.",
+   "ini": 3.84,
+   "fim": 4.44
+  },
+  {
+   "palavra": "E",
+   "ini": 4.72,
+   "fim": 4.8
+  },
+  {
+   "palavra": "cheira",
+   "ini": 4.88,
+   "fim": 5.12
+  },
+  {
+   "palavra": "a",
+   "ini": 5.2,
+   "fim": 5.28
+  },
+  {
+   "palavra": "gasolina.",
+   "ini": 5.36,
+   "fim": 6.16
+  }
+ ]
+}

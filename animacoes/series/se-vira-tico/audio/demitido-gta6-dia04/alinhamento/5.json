@@ -1,0 +1,46 @@
+{
+ "n": 5,
+ "texto": "Uma criança pediu pra provar. Provei por ela.",
+ "palavras": [
+  {
+   "palavra": "Uma",
+   "ini": 0.067,
+   "fim": 0.16
+  },
+  {
+   "palavra": "criança",
+   "ini": 0.24,
+   "fim": 0.56
+  },
+  {
+   "palavra": "pediu",
+   "ini": 0.64,
+   "fim": 0.88
+  },
+  {
+   "palavra": "pra",
+   "ini": 0.96,
+   "fim": 1.04
+  },
+  {
+   "palavra": "provar.",
+   "ini": 1.16,
+   "fim": 1.8
+  },
+  {
+   "palavra": "Provei",
+   "ini": 2.28,
+   "fim": 2.48
+  },
+  {
+   "palavra": "por",
+   "ini": 2.56,
+   "fim": 2.64
+  },
+  {
+   "palavra": "ela.",
+   "ini": 2.72,
+   "fim": 3.28
+  }
+ ]
+}

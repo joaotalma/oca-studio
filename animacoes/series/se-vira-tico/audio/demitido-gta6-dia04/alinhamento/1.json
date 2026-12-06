@@ -1,0 +1,111 @@
+{
+ "n": 1,
+ "texto": "Faltam três dias pro GTA 6. Eu ainda não tenho o jogo. Custa quatrocentos e cinquenta e eu tenho treze reais.",
+ "palavras": [
+  {
+   "palavra": "Faltam",
+   "ini": 0.08,
+   "fim": 0.48
+  },
+  {
+   "palavra": "três",
+   "ini": 0.56,
+   "fim": 0.88
+  },
+  {
+   "palavra": "dias",
+   "ini": 0.96,
+   "fim": 1.28
+  },
+  {
+   "palavra": "pro",
+   "ini": 1.36,
+   "fim": 1.44
+  },
+  {
+   "palavra": "GTA",
+   "ini": 1.48,
+   "fim": 1.92
+  },
+  {
+   "palavra": "6!",
+   "ini": 2,
+   "fim": 2.72
+  },
+  {
+   "palavra": "Eu",
+   "ini": 3.04,
+   "fim": 3.12
+  },
+  {
+   "palavra": "ainda",
+   "ini": 3.2,
+   "fim": 3.44
+  },
+  {
+   "palavra": "não",
+   "ini": 3.52,
+   "fim": 3.68
+  },
+  {
+   "palavra": "tenho",
+   "ini": 3.76,
+   "fim": 3.92
+  },
+  {
+   "palavra": "o",
+   "ini": 3.96,
+   "fim": 4
+  },
+  {
+   "palavra": "jogo.",
+   "ini": 4.04,
+   "fim": 4.4
+  },
+  {
+   "palavra": "Custa",
+   "ini": 5.04,
+   "fim": 5.36
+  },
+  {
+   "palavra": "quatrocentos",
+   "ini": 5.4,
+   "fim": 6.08
+  },
+  {
+   "palavra": "e",
+   "ini": 6.16,
+   "fim": 6.24
+  },
+  {
+   "palavra": "cinquenta",
+   "ini": 6.36,
+   "fim": 6.88
+  },
+  {
+   "palavra": "e",
+   "ini": 7.429,
+   "fim": 7.44
+  },
+  {
+   "palavra": "eu",
+   "ini": 7.52,
+   "fim": 7.6
+  },
+  {
+   "palavra": "tenho",
+   "ini": 7.68,
+   "fim": 8
+  },
+  {
+   "palavra": "treze",
+   "ini": 8.12,
+   "fim": 8.32
+  },
+  {
+   "palavra": "reais.",
+   "ini": 8.4,
+   "fim": 9.2
+  }
+ ]
+}

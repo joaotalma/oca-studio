@@ -1,0 +1,22 @@
+{
+  "title": "Teste mapa - Tenham filhos (bloco 1 e 2)",
+  "width": 1080, "height": 1920, "fps": 30, "projection": "equirect",
+  "basemap": { "style": "satellite" },
+  "shots": [
+    { "start": 0, "end": 8, "fadeIn": 0.3,
+      "cam": { "from": { "lon": 100, "lat": 25, "span": 300 }, "to": { "lon": 127.8, "lat": 36.2, "span": 14 }, "dur": 2.2, "ease": "inOut" },
+      "elements": [
+        { "type": "region", "set": "countries", "names": ["South Korea"], "style": "solid", "t0": 1.6 },
+        { "type": "number", "text": "0,75", "x": 540, "y": 520, "size": 170, "t0": 2.2 },
+        { "type": "caption", "text": "filhos por mulher na *Coreia do Sul*", "t0": 2.4 }
+      ] },
+    { "start": 8, "end": 24,
+      "cam": { "from": { "lon": 127.8, "lat": 36.2, "span": 14 }, "to": { "lon": -52, "lat": -14, "span": 62 }, "dur": 2.0, "ease": "inOut" },
+      "elements": [
+        { "type": "region", "set": "countries", "names": ["Brazil"], "style": "tint", "t0": 1.8 },
+        { "type": "number", "text": "6,28", "x": 300, "y": 520, "size": 120, "color": "white", "t0": 3.0 },
+        { "type": "number", "text": "1,57", "x": 780, "y": 520, "size": 150, "t0": 6.0 },
+        { "type": "caption", "text": "Brasil: de *1960* a *2023*", "t0": 3.0 }
+      ] }
+  ]
+}

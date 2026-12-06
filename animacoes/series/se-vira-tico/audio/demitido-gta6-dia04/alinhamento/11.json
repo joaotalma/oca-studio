@@ -1,0 +1,61 @@
+{
+ "n": 11,
+ "texto": "O placar começa agora. Zero reais. Amanhã eu mostro quanto deu.",
+ "palavras": [
+  {
+   "palavra": "O",
+   "ini": 0.069,
+   "fim": 0.08
+  },
+  {
+   "palavra": "placar",
+   "ini": 0.16,
+   "fim": 0.56
+  },
+  {
+   "palavra": "começa",
+   "ini": 0.72,
+   "fim": 1.12
+  },
+  {
+   "palavra": "agora.",
+   "ini": 1.32,
+   "fim": 2
+  },
+  {
+   "palavra": "Zero",
+   "ini": 2.48,
+   "fim": 2.64
+  },
+  {
+   "palavra": "reais.",
+   "ini": 2.8,
+   "fim": 3.52
+  },
+  {
+   "palavra": "Amanhã",
+   "ini": 3.808,
+   "fim": 4.12
+  },
+  {
+   "palavra": "eu",
+   "ini": 4.16,
+   "fim": 4.24
+  },
+  {
+   "palavra": "mostro",
+   "ini": 4.32,
+   "fim": 4.56
+  },
+  {
+   "palavra": "quanto",
+   "ini": 4.6,
+   "fim": 4.88
+  },
+  {
+   "palavra": "deu.",
+   "ini": 4.92,
+   "fim": 5.44
+  }
+ ]
+}
