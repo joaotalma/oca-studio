@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Oca Studio — Mockup Canal YouTube &amp; Direção de Capas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1600px;
+    background: #0F0F0F;
+    color: #F4F0E8;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    padding: 36px 48px 44px;
+    overflow: hidden;
+  }
+  .browser-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    background: #181818;
+    border: 1px solid #262626;
+    border-radius: 14px 14px 0 0;
+  }
+  .dots { display: flex; gap: 8px; }
+  .dots i { width: 11px; height: 11px; border-radius: 50%; background: #333; display: block; }
+  .url {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: #A0A0A0;
+    background: #101010;
+    padding: 6px 26px;
+    border-radius: 999px;
+    border: 1px solid #262626;
+  }
+  .yt-shell {
+    background: #0F0F0F;
+    border: 1px solid #262626;
+    border-top: none;
+    border-radius: 0 0 14px 14px;
+    padding: 24px 36px 36px;
+  }
+  /* Banner crop matching desktop YouTube aspect (~6.2:1) */
+  .banner-wrap {
+    width: 100%;
+    height: 232px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #242220;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .banner-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+  }
+  .chan-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+  .chan-left {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  .avatar {
+    width: 118px;
+    height: 118px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #2A2724;
+    flex-shrink: 0;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .chan-name {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .chan-meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: #9E988E;
+    margin-bottom: 8px;
+  }
+  .chan-desc {
+    font-size: 14px;
+    color: #CFC8BC;
+    max-width: 680px;
+  }
+  .sub-btn {
+    background: #F4F0E8;
+    color: #0D0C0B;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 12px 24px;
+    border-radius: 999px;
+  }
+  .tabs {
+    display: flex;
+    gap: 28px;
+    border-bottom: 1px solid #262626;
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #9E988E;
+  }
+  .tabs .active {
+    color: #F4F0E8;
+    position: relative;
+  }
+  .tabs .active::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -13px;
+    height: 2px;
+    background: #E8432D;
+  }
+  .sec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .sec-row h3 {
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .sec-row span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: #9E988E;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  /* 4 Editorial Thumbnail Models */
+  .thumbs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .vid-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .thumb {
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .thumb-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .ed-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 9px;
+    border-radius: 6px;
+  }
+  .mini-oca {
+    opacity: 0.72;
+  }
+  .thumb-headline {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 900;
+    font-size: 21px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    max-width: 92%;
+  }
+  .thumb-sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    opacity: 0.85;
+    margin-top: 4px;
+  }
+  .dur {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    background: rgba(13,12,11,0.86);
+    color: #F4F0E8;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    padding: 3px 6px;
+    border-radius: 5px;
+  }
+  .bar-bottom {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 4px;
+  }
+  .vid-title {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #F4F0E8;
+  }
+  .vid-meta {
+    font-size: 12px;
+    color: #8E887E;
+  }
+</style>
+</head>
+<body>
+  <div class="browser-bar">
+    <div class="dots"><i></i><i></i><i></i></div>
+    <div class="url">youtube.com/@ocastudio</div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8E887E;">MOCKUP CANAL + GRADE DE CAPAS</div>
+  </div>
+
+  <div class="yt-shell">
+    <div class="banner-wrap">
+      <img src="../canal/banner-youtube-2560x1440.png" alt="Banner Oca Studio">
+    </div>
+
+    <div class="chan-header">
+      <div class="chan-left">
+        <div class="avatar"><img src="../logo/oca-avatar-1024.png" alt="Avatar Oca Studio"></div>
+        <div>
+          <div class="chan-name">Oca Studio</div>
+          <div class="chan-meta">@ocastudio · Animação · Brasil Real · IA &amp; Bastidores</div>
+          <div class="chan-desc">Raiz brasileira. Futuro em movimento. Histórias animadas sobre o Brasil real — humor, reflexões, mistérios e os bastidores de como construímos tudo com IA.</div>
+        </div>
+      </div>
+      <div class="sub-btn">Inscrever-se</div>
+    </div>
+
+    <div class="tabs">
+      <span class="active">Início</span>
+      <span>Vídeos</span>
+      <span>Shorts</span>
+      <span>Playlists</span>
+      <span>Comunidade</span>
+    </div>
+
+    <div class="sec-row">
+      <h3>Sistema de Capas — 4 Editorias sob a Mesma Identidade</h3>
+      <span>FIO CONDUTOR: TIPO UNBOUNDED + TAG DE EDITORIA + FILETA DE COR + MINI OCA</span>
+    </div>
+
+    <div class="thumbs">
+      <!-- 1. Cotidiano & Humor -->
+      <div class="vid-card">
+        <div class="thumb" style="background:radial-gradient(circle at 80% 30%, rgba(232,67,45,0.42), #17100E 70%);">
+          <div class="thumb-top">
+            <span class="ed-tag" style="background:#E8432D; color:#F4F0E8;">COTIDIANO</span>
+            <svg class="mini-oca" width="22" height="18" viewBox="30 84 540 432" fill="none"><path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#F4F0E8"/><circle cx="300" cy="412" r="38" fill="#E8432D"/></svg>
+          </div>
+          <div>
+            <div class="thumb-headline" style="color:#F4F0E8;">R$ 13,20<br>ATÉ O GTA 6</div>
+            <div class="thumb-sub" style="color:#FFB4A8;">DIA 02 · DEMITIDO ANTES DO GTA</div>
+          </div>
+          <span class="dur">01:47</span>
+          <div class="bar-bottom" style="background:#E8432D;"></div>
+        </div>
+        <div class="vid-title">Demitido Antes do GTA — Dia 2: O Pacto do Pedrão</div>
+        <div class="vid-meta">Editoria Cotidiano &amp; Humor · Cor Barro Brasa (#E8432D)</div>
+      </div>
+
+      <!-- 2. Reflexoes / Em Off -->
+      <div class="vid-card">
+        <div class="thumb" style="background:linear-gradient(145deg, #24221F 0%, #0D0C0B 80%);">
+          <div class="thumb-top">
+            <span class="ed-tag" style="background:#F4F0E8; color:#0D0C0B;">EM OFF</span>
+            <svg class="mini-oca" width="22" height="18" viewBox="30 84 540 432" fill="none"><path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#F4F0E8"/><circle cx="300" cy="412" r="38" fill="#E8432D"/></svg>
+          </div>
+          <div>
+            <div class="thumb-headline" style="color:#F4F0E8;">NADA NUNCA<br>É SUFICIENTE?</div>
+            <div class="thumb-sub" style="color:#BDB7AC;">ENSAIO ANIMADO · SEM ROSTO</div>
+          </div>
+          <span class="dur">08:12</span>
+          <div class="bar-bottom" style="background:#F4F0E8;"></div>
+        </div>
+        <div class="vid-title">Em Off: Por que a pressa virou o novo normal?</div>
+        <div class="vid-meta">Editoria Reflexões · Cor Linho Brasil (#F4F0E8)</div>
+      </div>
+
+      <!-- 3. Misterios do Brasil -->
+      <div class="vid-card">
+        <div class="thumb" style="background:radial-gradient(circle at 82% 25%, rgba(212,161,83,0.36), #14110C 72%);">
+          <div class="thumb-top">
+            <span class="ed-tag" style="background:#D4A153; color:#0D0C0B;">MISTÉRIOS BR</span>
+            <svg class="mini-oca" width="22" height="18" viewBox="30 84 540 432" fill="none"><path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#F4F0E8"/><circle cx="300" cy="412" r="38" fill="#E8432D"/></svg>
+          </div>
+          <div>
+            <div class="thumb-headline" style="color:#F4F0E8;">O APAGÃO<br>DE 2001</div>
+            <div class="thumb-sub" style="color:#E6BA71;">O QUE REALMENTE ACONTECEU</div>
+          </div>
+          <span class="dur">06:34</span>
+          <div class="bar-bottom" style="background:#D4A153;"></div>
+        </div>
+        <div class="vid-title">Imagine o Brasil inteiro no escuro: o Apagão de 2001</div>
+        <div class="vid-meta">Editoria Mistérios &amp; Histórias · Cor Ocre Sol (#D4A153)</div>
+      </div>
+
+      <!-- 4. Bastidores & IA -->
+      <div class="vid-card">
+        <div class="thumb" style="background:radial-gradient(circle at 80% 25%, rgba(26,232,184,0.28), #0B1412 72%);">
+          <div class="thumb-top">
+            <span class="ed-tag" style="background:#1AE8B8; color:#0D0C0B;">BASTIDORES IA</span>
+            <svg class="mini-oca" width="22" height="18" viewBox="30 84 540 432" fill="none"><path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#F4F0E8"/><circle cx="300" cy="412" r="38" fill="#E8432D"/></svg>
+          </div>
+          <div>
+            <div class="thumb-headline" style="color:#F4F0E8;">1 PESSOA.<br>1 ESTÚDIO.</div>
+            <div class="thumb-sub" style="color:#7AF5D6;">COMO FAÇO ANIMAÇÃO COM IA</div>
+          </div>
+          <span class="dur">11:05</span>
+          <div class="bar-bottom" style="background:#1AE8B8;"></div>
+        </div>
+        <div class="vid-title">Por dentro do Motor Oca: como faço animações sozinho com IA</div>
+        <div class="vid-meta">Editoria Bastidores &amp; IA · Cor Turquesa IA (#1AE8B8)</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

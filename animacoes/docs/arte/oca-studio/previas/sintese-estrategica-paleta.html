@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Oca Studio — Síntese Estratégica & Paleta Unificada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1600px;
+    background: #0D0C0B;
+    color: #F4F0E8;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    padding: 44px 48px;
+    overflow: hidden;
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #242220;
+    margin-bottom: 32px;
+  }
+  .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #9E988E;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .top-right {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: #1AE8B8;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1px solid rgba(26,232,184,0.3);
+    padding: 8px 14px;
+    border-radius: 999px;
+  }
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 28px;
+    margin-bottom: 28px;
+  }
+  .panel {
+    border: 1px solid #242220;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #151412;
+  }
+  .stages {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    height: 310px;
+  }
+  .stage-dark {
+    background: #0D0C0B;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 28px;
+  }
+  .stage-light {
+    background: #F4F0E8;
+    color: #0D0C0B;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 28px;
+  }
+  .stage-label {
+    position: absolute;
+    top: 16px;
+    left: 18px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.55;
+  }
+  .wordmark {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 700;
+    font-size: 24px;
+    letter-spacing: 0.14em;
+    margin-top: 18px;
+  }
+  .wordmark-sm {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.14em;
+    margin-top: 14px;
+  }
+  .tagline-dark {
+    font-size: 12.5px;
+    color: #9E988E;
+    margin-top: 10px;
+    letter-spacing: 0.02em;
+  }
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    padding: 22px 24px;
+    border-top: 1px solid #242220;
+  }
+  .sw-chip {
+    height: 44px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.12);
+    margin-bottom: 8px;
+  }
+  .sw-role {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #9E988E;
+    margin-bottom: 3px;
+  }
+  .sw-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #F4F0E8;
+  }
+  .sw-hex {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: #9E988E;
+    margin-top: 2px;
+  }
+  .right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .time-card {
+    background: #151412;
+    border: 1px solid #242220;
+    border-radius: 20px;
+    padding: 24px;
+  }
+  .section-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #9E988E;
+    margin-bottom: 16px;
+  }
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .pillar {
+    background: #0D0C0B;
+    border: 1px solid #242220;
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .pillar-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+  }
+  .pillar h3 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  .pillar p {
+    font-size: 12.5px;
+    color: #A9A39A;
+    line-height: 1.45;
+  }
+  .editorias {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .ed-item {
+    background: #0D0C0B;
+    border: 1px solid #242220;
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ed-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    width: fit-content;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .ed-desc {
+    font-size: 12.5px;
+    color: #B3ADA4;
+    line-height: 1.4;
+  }
+  .bottom-bar {
+    background: #151412;
+    border: 1px solid #242220;
+    border-radius: 16px;
+    padding: 20px 26px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .manifesto {
+    font-size: 15px;
+    font-weight: 500;
+    color: #F4F0E8;
+    white-space: nowrap;
+  }
+  .manifesto b {
+    color: #E8432D;
+  }
+  .manifesto span {
+    color: #1AE8B8;
+  }
+  .roadmap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: #9E988E;
+    white-space: nowrap;
+  }
+  .step-pill {
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: #0D0C0B;
+    border: 1px solid #2A2724;
+    color: #F4F0E8;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <div class="kicker">OCA STUDIO · SÍNTESE ESTRATÉGICA + FUSÃO DAS PALETAS 3 &amp; 4</div>
+      <h1>Paleta “Raiz &amp; Futuro”</h1>
+    </div>
+    <div class="top-right">● MODELO A · MARCA ÚNICA</div>
+  </div>
+
+  <div class="main-grid">
+    <div class="panel">
+      <div class="stages">
+        <div class="stage-dark">
+          <span class="stage-label">ASSINATURA PRINCIPAL · DARK</span>
+          <svg width="168" height="132" viewBox="30 80 540 432" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 34 508 C 34 240 142 84 300 84 C 458 84 566 240 566 508 L 393 508 L 393 348 A 93 93 0 0 0 207 348 L 207 508 Z" fill="#F4F0E8"/>
+            <circle cx="300" cy="408" r="38" fill="#E8432D"/>
+          </svg>
+          <div class="wordmark">OCA STUDIO</div>
+          <div class="tagline-dark">Raiz brasileira. Futuro em movimento.</div>
+        </div>
+        <div class="stage-light">
+          <span class="stage-label">EDITORIAL / B2B · LIGHT</span>
+          <svg width="114" height="90" viewBox="30 80 540 432" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 34 508 C 34 240 142 84 300 84 C 458 84 566 240 566 508 L 393 508 L 393 348 A 93 93 0 0 0 207 348 L 207 508 Z" fill="#0D0C0B"/>
+            <circle cx="300" cy="408" r="38" fill="#E8432D"/>
+          </svg>
+          <div class="wordmark-sm">OCA STUDIO</div>
+        </div>
+      </div>
+      <div class="swatches">
+        <div>
+          <div class="sw-chip" style="background:#0D0C0B;"></div>
+          <div class="sw-role">Base Estúdio</div>
+          <div class="sw-name">Carvão Quente</div>
+          <div class="sw-hex">#0D0C0B</div>
+        </div>
+        <div>
+          <div class="sw-chip" style="background:#F4F0E8;"></div>
+          <div class="sw-role">Base Afetiva</div>
+          <div class="sw-name">Linho Brasil</div>
+          <div class="sw-hex">#F4F0E8</div>
+        </div>
+        <div>
+          <div class="sw-chip" style="background:#E8432D;"></div>
+          <div class="sw-role">Assinatura REC</div>
+          <div class="sw-name">Barro Brasa</div>
+          <div class="sw-hex">#E8432D</div>
+        </div>
+        <div>
+          <div class="sw-chip" style="background:#D4A153;"></div>
+          <div class="sw-role">Passado / Memória</div>
+          <div class="sw-name">Ocre Sol</div>
+          <div class="sw-hex">#D4A153</div>
+        </div>
+        <div>
+          <div class="sw-chip" style="background:#1AE8B8;"></div>
+          <div class="sw-role">Futuro / IA / B2B</div>
+          <div class="sw-name">Turquesa IA</div>
+          <div class="sw-hex">#1AE8B8</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-col">
+      <div class="time-card">
+        <div class="section-title">A PONTE TEMPORAL DO OCA STUDIO</div>
+        <div class="pillars">
+          <div class="pillar">
+            <div class="pillar-dot" style="background:#D4A153;"></div>
+            <h3>Passado</h3>
+            <p>A oca, a memória afetiva, o calor de casa e a roda brasileira de contar histórias.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-dot" style="background:#E8432D;"></div>
+            <h3>Presente</h3>
+            <p>Lado a lado com o Brasil real — quem corre atrás, ri do perrengue e constrói do zero.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-dot" style="background:#1AE8B8;"></div>
+            <h3>Futuro</h3>
+            <p>Startup brasileira de mídia e IA — ambição grande, ferramenta de ponta e braço B2B.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="time-card">
+        <div class="section-title">AS 4 EDITORIAS DENTRO DO CANAL ÚNICO (CORES DE CAPA)</div>
+        <div class="editorias">
+          <div class="ed-item">
+            <span class="ed-badge" style="background:rgba(232,67,45,0.16); color:#FF6B57; border:1px solid rgba(232,67,45,0.35);">● COTIDIANO &amp; HUMOR</span>
+            <span class="ed-desc">Brasil real, trabalho, perrengue e cultura de rua (ex: Tico / Demitido Antes do GTA).</span>
+          </div>
+          <div class="ed-item">
+            <span class="ed-badge" style="background:rgba(244,240,232,0.12); color:#F4F0E8; border:1px solid rgba(244,240,232,0.28);">● REFLEXÕES / EM OFF</span>
+            <span class="ed-desc">Ensaios animados sobre rotina moderna, comportamento e escolhas de vida.</span>
+          </div>
+          <div class="ed-item">
+            <span class="ed-badge" style="background:rgba(212,161,83,0.16); color:#E6BA71; border:1px solid rgba(212,161,83,0.35);">● MISTÉRIOS &amp; HISTÓRIAS</span>
+            <span class="ed-desc">Curiosidades, casos e investigações brasileiras com clima de arquivo/memória.</span>
+          </div>
+          <div class="ed-item">
+            <span class="ed-badge" style="background:rgba(26,232,184,0.14); color:#1AE8B8; border:1px solid rgba(26,232,184,0.32);">● BASTIDORES &amp; IA</span>
+            <span class="ed-desc">Como tudo é construído do zero com IA — ponte direta para empresas e criadores.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="manifesto"><b>Logo simples e universal</b> (3 cores) · <span>Sistema vivo</span> que cresce do canal solo até a brand principal.</div>
+    <div class="roadmap">
+      <span class="step-pill">01 · Animações BR</span>
+      <span>→</span>
+      <span class="step-pill">02 · Canal YouTube</span>
+      <span>→</span>
+      <span class="step-pill">03 · Produtora IA / B2B</span>
+      <span>→</span>
+      <span class="step-pill" style="border-color:#1AE8B8; color:#1AE8B8;">04 · Brand Principal</span>
+    </div>
+  </div>
+</body>
+</html>

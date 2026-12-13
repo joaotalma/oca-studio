@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Oca Studio — Banner YouTube (2560x1440)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 2560px;
+    height: 1440px;
+    background: #0D0C0B;
+    color: #F4F0E8;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    position: relative;
+    overflow: hidden;
+  }
+  /* Subtle organic-tech architectural background */
+  .bg-glow-left {
+    position: absolute;
+    width: 1100px;
+    height: 1100px;
+    left: -260px;
+    top: 170px;
+    background: radial-gradient(circle, rgba(232, 67, 45, 0.14) 0%, rgba(232, 67, 45, 0) 68%);
+    pointer-events: none;
+  }
+  .bg-glow-right {
+    position: absolute;
+    width: 1100px;
+    height: 1100px;
+    right: -240px;
+    top: 170px;
+    background: radial-gradient(circle, rgba(26, 232, 184, 0.12) 0%, rgba(26, 232, 184, 0) 68%);
+    pointer-events: none;
+  }
+  .bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(244, 240, 232, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(244, 240, 232, 0.03) 1px, transparent 1px);
+    background-size: 80px 80px;
+    pointer-events: none;
+  }
+  .bg-arcs {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  /* YouTube Safe Zone: 1546 x 423 centered inside 2560 x 1440 */
+  .safe-zone {
+    position: absolute;
+    left: 507px;
+    top: 508px;
+    width: 1546px;
+    height: 424px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 56px;
+  }
+  .left-block {
+    display: flex;
+    align-items: center;
+    gap: 54px;
+  }
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 18px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #B4AEA3;
+  }
+  .kicker .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #E8432D;
+    box-shadow: 0 0 14px rgba(232, 67, 45, 0.7);
+  }
+  .title {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: 76px;
+    letter-spacing: 0.11em;
+    line-height: 1;
+    color: #F4F0E8;
+  }
+  .tagline {
+    font-size: 27px;
+    font-weight: 500;
+    color: #D2CCC1;
+    letter-spacing: 0.01em;
+  }
+  .right-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 16px;
+  }
+  .pillar-list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+  }
+  .pillar-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 16px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #CFC8BC;
+    background: rgba(244, 240, 232, 0.04);
+    border: 1px solid rgba(244, 240, 232, 0.10);
+    padding: 9px 18px;
+    border-radius: 999px;
+  }
+  .p-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+  }
+  /* Subtle TV/Desktop side accents outside mobile safe zone */
+  .side-meta-left, .side-meta-right {
+    position: absolute;
+    top: 705px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(244, 240, 232, 0.28);
+  }
+  .side-meta-left { left: 90px; }
+  .side-meta-right { right: 90px; }
+  .tv-top-bar, .tv-bot-bar {
+    position: absolute;
+    left: 120px;
+    right: 120px;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 15px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(244, 240, 232, 0.22);
+  }
+  .tv-top-bar { top: 96px; }
+  .tv-bot-bar { bottom: 96px; }
+</style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow-left"></div>
+  <div class="bg-glow-right"></div>
+
+  <!-- Large architectural Oca lines in the background (TV + Desktop feel) -->
+  <svg class="bg-arcs" width="2560" height="1440" viewBox="0 0 2560 1440" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M 380 1440 C 380 620 740 160 1280 160 C 1820 160 2180 620 2180 1440" stroke="#F4F0E8" stroke-opacity="0.045" stroke-width="2"/>
+    <path d="M 540 1440 C 540 720 840 300 1280 300 C 1720 300 2020 720 2020 1440" stroke="#F4F0E8" stroke-opacity="0.035" stroke-width="1.5"/>
+    <line x1="0" y1="508" x2="2560" y2="508" stroke="#F4F0E8" stroke-opacity="0.04" stroke-width="1"/>
+    <line x1="0" y1="932" x2="2560" y2="932" stroke="#F4F0E8" stroke-opacity="0.04" stroke-width="1"/>
+  </svg>
+
+  <div class="tv-top-bar">
+    <span>OCA STUDIO · BRASIL</span>
+    <span>PASSADO · PRESENTE · FUTURO</span>
+  </div>
+
+  <div class="side-meta-left">REC ● 01</div>
+  <div class="side-meta-right">IA + AUTORIA</div>
+
+  <div class="safe-zone">
+    <div class="left-block">
+      <svg width="240" height="192" viewBox="30 84 540 432" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#F4F0E8"/>
+        <circle cx="300" cy="412" r="38" fill="#E8432D"/>
+      </svg>
+      <div class="brand-text">
+        <div class="kicker"><span class="dot"></span>ESTÚDIO BRASILEIRO DE ANIMAÇÃO &amp; IA</div>
+        <div class="title">OCA STUDIO</div>
+        <div class="tagline">Raiz brasileira. Futuro em movimento.</div>
+      </div>
+    </div>
+
+    <div class="right-block">
+      <div class="pillar-list">
+        <div class="pillar-row"><span class="p-dot" style="background:#E8432D;"></span>COTIDIANO &amp; HUMOR</div>
+        <div class="pillar-row"><span class="p-dot" style="background:#F4F0E8;"></span>REFLEXÕES &amp; ENSAIOS</div>
+        <div class="pillar-row"><span class="p-dot" style="background:#D4A153;"></span>MISTÉRIOS DO BRASIL</div>
+        <div class="pillar-row"><span class="p-dot" style="background:#1AE8B8;"></span>BASTIDORES &amp; IA</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tv-bot-bar">
+    <span>HISTÓRIAS DO BRASIL REAL</span>
+    <span>@OCASTUDIO</span>
+  </div>
+</body>
+</html>

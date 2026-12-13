@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Oca Studio — Brand Book &amp; Dossiê de Marca v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: 1600px 900px;
+    margin: 0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  body {
+    background: #0D0C0B;
+    color: #F4F0E8;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+  .slide {
+    width: 1600px;
+    height: 900px;
+    padding: 56px 72px;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    background: #0D0C0B;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .slide-light {
+    background: #F4F0E8;
+    color: #0D0C0B;
+  }
+  .mono {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .s-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(244,240,232,0.12);
+  }
+  .slide-light .s-top { border-bottom-color: rgba(13,12,11,0.14); }
+  .s-top-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.16em;
+  }
+  .s-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 16px;
+    border-top: 1px solid rgba(244,240,232,0.10);
+    color: #8E887E;
+  }
+  .slide-light .s-foot { border-top-color: rgba(13,12,11,0.12); color: #686259; }
+  .s-title {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: 40px;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    margin-bottom: 10px;
+  }
+  .s-lead {
+    font-size: 17px;
+    color: #B6B0A6;
+    max-width: 820px;
+    line-height: 1.5;
+  }
+  .slide-light .s-lead { color: #4A453E; }
+  .card {
+    background: #151412;
+    border: 1px solid #262421;
+    border-radius: 18px;
+    padding: 24px;
+  }
+  .card-light {
+    background: #FFFFFF;
+    border: 1px solid #DDD6C9;
+    border-radius: 18px;
+    padding: 24px;
+  }
+  .dot-inline {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 8px;
+  }
+  /* Slide 1 Cover */
+  .cover-glow-l {
+    position: absolute; width: 900px; height: 900px; left: -240px; top: -120px;
+    background: radial-gradient(circle, rgba(232,67,45,0.16), transparent 68%);
+  }
+  .cover-glow-r {
+    position: absolute; width: 900px; height: 900px; right: -220px; bottom: -160px;
+    background: radial-gradient(circle, rgba(26,232,184,0.12), transparent 68%);
+  }
+  .cover-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+    margin: auto 0;
+  }
+  .cover-h1 {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 900;
+    font-size: 82px;
+    line-height: 0.96;
+    letter-spacing: -0.02em;
+    margin: 22px 0;
+  }
+  .cover-h1 em { font-style: normal; color: #E8432D; }
+  .cover-sub { font-size: 23px; color: #CFC8BC; max-width: 720px; line-height: 1.45; }
+  .cover-pills { display: flex; gap: 12px; margin-top: 32px; }
+  .pill {
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(244,240,232,0.16);
+    background: rgba(244,240,232,0.04);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+  }
+  /* Grids */
+  .g-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .g-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .g-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .g-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  /* MVV */
+  .mvv-h { font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 700; margin: 10px 0 10px; }
+  .mvv-p { font-size: 14.5px; color: #C7C1B6; line-height: 1.55; }
+  .val-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .val-item { background: #151412; border: 1px solid #262421; border-radius: 14px; padding: 16px; }
+  .val-item b { display: block; font-size: 13.5px; margin-bottom: 6px; color: #F4F0E8; }
+  .val-item span { font-size: 12.5px; color: #A8A298; line-height: 1.45; display: block; }
+  /* Contrast box */
+  .contrast-bar {
+    background: #151412;
+    border: 1px solid #262421;
+    border-radius: 16px;
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+  .strike {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 20px;
+    color: #5E5952;
+    text-decoration: line-through;
+    text-decoration-color: #E8432D;
+    text-decoration-thickness: 3px;
+    white-space: nowrap;
+  }
+  .truth {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 21px;
+    line-height: 1.3;
+  }
+  /* Swatches */
+  .sw-box {
+    height: 150px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  /* Projects */
+  .p-card {
+    background: #151412;
+    border: 1px solid #262421;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .p-tag {
+    width: fit-content;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+  }
+  .p-title { font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 700; margin-top: 4px; }
+  .p-desc { font-size: 13.5px; color: #B8B2A8; line-height: 1.48; }
+  .p-meta {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid #242220;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    color: #8E887E;
+  }
+  .img-frame {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #2A2724;
+    background: #151412;
+  }
+  .img-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+</style>
+</head>
+<body>
+
+<!-- ==================== SLIDE 1: CAPA ==================== -->
+<section class="slide">
+  <div class="cover-glow-l"></div>
+  <div class="cover-glow-r"></div>
+  <div class="s-top" style="position:relative;z-index:2;">
+    <div class="s-top-brand">
+      <svg width="28" height="22" viewBox="30 84 540 432" fill="none"><path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#F4F0E8"/><circle cx="300" cy="412" r="38" fill="#E8432D"/></svg>
+      <span>OCA STUDIO</span>
+    </div>
+    <span class="mono" style="color:#9E988E;">BRAND BOOK &amp; DOSSIÊ DE MARCA · v1.0</span>
+  </div>
+
+  <div class="cover-main">
+    <div>
+      <span class="mono" style="color:#1AE8B8;"><span class="dot-inline" style="background:#1AE8B8;"></span>IDENTIDADE VISUAL · ESTRATÉGIA · PROJETOS</span>
+      <h1 class="cover-h1">RAIZ BRASILEIRA.<br><em>FUTURO</em> EM<br>MOVIMENTO.</h1>
+      <p class="cover-sub">Produtora brasileira de conteúdo midiático, animação e narrativas nativas em Inteligência Artificial — grande, simples e construída lado a lado com o Brasil real.</p>
+      <div class="cover-pills">
+        <span class="pill"><span class="dot-inline" style="background:#D4A153;"></span>PASSADO</span>
+        <span class="pill"><span class="dot-inline" style="background:#E8432D;"></span>PRESENTE</span>
+        <span class="pill"><span class="dot-inline" style="background:#1AE8B8;"></span>FUTURO</span>
+        <span class="pill">MODELO A · MARCA ÚNICA</span>
+      </div>
+    </div>
+    <div style="padding-right:32px;">
+      <svg width="360" height="288" viewBox="30 84 540 432" fill="none">
+        <path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#F4F0E8"/>
+        <circle cx="300" cy="412" r="38" fill="#E8432D"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="s-foot" style="position:relative;z-index:2;">
+    <span class="mono">OCA STUDIO · BRASIL</span>
+    <span class="mono">DEZEMBRO 2026 · PÁGINA 01 / 08</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 2: MISSÃO, VISÃO E VALORES ==================== -->
+<section class="slide">
+  <div class="s-top">
+    <div class="s-top-brand">
+      <svg width="24" height="19" viewBox="30 84 540 432" fill="none"><path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#F4F0E8"/><circle cx="300" cy="412" r="38" fill="#E8432D"/></svg>
+      <span>OCA STUDIO</span>
+    </div>
+    <span class="mono" style="color:#9E988E;">01 · ESSÊNCIA DA MARCA</span>
+  </div>
+
+  <div>
+    <div class="s-title">Missão, Visão &amp; Valores</div>
+    <p class="s-lead">Na cultura brasileira, a oca é a casa coletiva de contar histórias. O Oca Studio leva essa alma afetiva para o futuro da mídia com IA.</p>
+  </div>
+
+  <div class="g-3">
+    <div class="card">
+      <span class="mono" style="color:#E8432D;"><span class="dot-inline" style="background:#E8432D;"></span>MISSÃO</span>
+      <div class="mvv-h">Contar o Brasil real</div>
+      <p class="mvv-p">Transformar a realidade brasileira em histórias animadas que divertem, provocam e aproximam pessoas de todas as idades — usando Inteligência Artificial com direção humana, simplicidade e transparência.</p>
+    </div>
+    <div class="card">
+      <span class="mono" style="color:#1AE8B8;"><span class="dot-inline" style="background:#1AE8B8;"></span>VISÃO</span>
+      <div class="mvv-h">De estúdio solo a brand principal</div>
+      <p class="mvv-p">Crescer de uma iniciativa independente construída do zero até se tornar a principal marca brasileira de mídia e produção audiovisual nativa em IA — no entretenimento e no apoio a empresas.</p>
+    </div>
+    <div class="card">
+      <span class="mono" style="color:#D4A153;"><span class="dot-inline" style="background:#D4A153;"></span>PONTE TEMPORAL</span>
+      <div class="mvv-h">Passado · Presente · Futuro</div>
+      <p class="mvv-p"><b>Passado:</b> nostalgia, calor e roda de histórias.<br><b>Presente:</b> lado a lado com quem corre atrás.<br><b>Futuro:</b> startup de mídia, motor próprio e escala com IA.</p>
+    </div>
+  </div>
+
+  <div class="val-grid">
+    <div class="val-item"><b>01 · Raiz brasileira</b><span>Humor, afeto e verdade do cotidiano — sem cara plástica ou clichê gringo.</span></div>
+    <div class="val-item"><b>02 · Lado a lado</b><span>Falar com crianças, jovens e adultos como parceiro, nunca de cima para baixo.</span></div>
+    <div class="val-item"><b>03 · Simplicidade grande</b><span>Fácil de entender e lembrar, mas forte o bastante para virar uma marca gigante.</span></div>
+    <div class="val-item"><b>04 · Autoria acima da IA</b><span>A IA é o motor; quem assina a graça, o ritmo e o sentido é o olhar humano.</span></div>
+    <div class="val-item"><b>05 · Self-made real</b><span>Construir do zero, mostrar os bastidores e provar na prática antes de vender.</span></div>
+  </div>
+
+  <div class="contrast-bar">
+    <div class="strike">A IA faz os vídeos sozinha.</div>
+    <div class="truth">Nós escrevemos, dirigimos e damos alma brasileira. <span style="color:#1AE8B8;">A IA é o motor</span> que leva a história <span style="color:#E8432D;">mais longe.</span></div>
+  </div>
+
+  <div class="s-foot">
+    <span class="mono">ESSÊNCIA &amp; POSICIONAMENTO</span>
+    <span class="mono">PÁGINA 02 / 08</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 3: ARQUITETURA & JORNADA ==================== -->
+<section class="slide">
+  <div class="s-top">
+    <div class="s-top-brand">
+      <svg width="24" height="19" viewBox="30 84 540 432" fill="none"><path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#F4F0E8"/><circle cx="300" cy="412" r="38" fill="#E8432D"/></svg>
+      <span>OCA STUDIO</span>
+    </div>
+    <span class="mono" style="color:#9E988E;">02 · ARQUITETURA DE MARCA (MODELO A)</span>
+  </div>
+
+  <div>
+    <div class="s-title">Uma Só Casa, Quatro Fases de Crescimento</div>
+    <p class="s-lead">Tudo nasce e se fortalece sob a marca <b>Oca Studio</b> — acumulando reputação desde os primeiros vídeos até o braço corporativo B2B.</p>
+  </div>
+
+  <div class="g-4">
+    <div class="card">
+      <span class="mono" style="color:#E8432D;">FASE 01 · AGORA</span>
+      <div class="mvv-h">Animações BR</div>
+      <p class="mvv-p">Séries curtas e episódios sobre o Brasil real, validando formatos, retenção, personagens e ritmo de produção.</p>
+    </div>
+    <div class="card">
+      <span class="mono" style="color:#F4F0E8;">FASE 02 · AMANHÃ</span>
+      <div class="mvv-h">Canal YouTube</div>
+      <p class="mvv-p">Consolidação do canal único <b>@ocastudio</b> reunindo as 4 editorias com identidade visual coesa e comunidade fiel.</p>
+    </div>
+    <div class="card">
+      <span class="mono" style="color:#1AE8B8;">FASE 03 · FUTURO</span>
+      <div class="mvv-h">Produtora IA B2B</div>
+      <p class="mvv-p"><b>Oca Studio para Empresas:</b> conteúdo animado, personagens de marca e pipelines de IA comprovados na prática.</p>
+    </div>
+    <div class="card" style="border-color:rgba(26,232,184,0.35);">
+      <span class="mono" style="color:#D4A153;">FASE 04 · EXPANSÃO</span>
+      <div class="mvv-h">Brand Principal</div>
+      <p class="mvv-p">Marca guarda-chuva de novos produtos, ferramentas, séries e projetos criados dentro do ecossistema Oca.</p>
+    </div>
+  </div>
+
+  <div class="g-2">
+    <div class="card">
+      <span class="mono" style="color:#F4F0E8;">AS 4 EDITORIAS DENTRO DO CANAL ÚNICO</span>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;">
+        <div style="background:#0D0C0B;border:1px solid #262421;border-radius:12px;padding:14px;">
+          <span class="mono" style="color:#E8432D;font-size:11px;">● COTIDIANO &amp; HUMOR</span>
+          <p style="font-size:13px;color:#B8B2A8;margin-top:6px;">Brasil real, trabalho, perrengue e cultura de rua.</p>
+        </div>
+        <div style="background:#0D0C0B;border:1px solid #262421;border-radius:12px;padding:14px;">
+          <span class="mono" style="color:#F4F0E8;font-size:11px;">● REFLEXÕES / EM OFF</span>
+          <p style="font-size:13px;color:#B8B2A8;margin-top:6px;">Ensaios animados sobre vida adulta, pressa e sociedade.</p>
+        </div>
+        <div style="background:#0D0C0B;border:1px solid #262421;border-radius:12px;padding:14px;">
+          <span class="mono" style="color:#D4A153;font-size:11px;">● MISTÉRIOS &amp; HISTÓRIAS</span>
+          <p style="font-size:13px;color:#B8B2A8;margin-top:6px;">Fatos brasileiros inacreditáveis em formato investigativo.</p>
+        </div>
+        <div style="background:#0D0C0B;border:1px solid #262421;border-radius:12px;padding:14px;">
+          <span class="mono" style="color:#1AE8B8;font-size:11px;">● BASTIDORES &amp; IA</span>
+          <p style="font-size:13px;color:#B8B2A8;margin-top:6px;">Como o motor Oca produz tudo do zero — vitrine B2B.</p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="mono" style="color:#1AE8B8;">PAPEL DA IA NA COMUNICAÇÃO</span>
+      <div style="display:flex;flex-direction:column;gap:16px;margin-top:16px;">
+        <div style="background:#0D0C0B;border:1px solid #262421;border-radius:12px;padding:16px;">
+          <b style="font-size:15px;display:block;margin-bottom:6px;">No canal: transparente, mas secundária</b>
+          <p style="font-size:13.5px;color:#B8B2A8;line-height:1.5;">O público vem pela história, pelo humor e pela identificação. A IA é assumida com transparência, sem virar muleta ou discurso técnico chato durante o entretenimento.</p>
+        </div>
+        <div style="background:#0D0C0B;border:1px solid #262421;border-radius:12px;padding:16px;">
+          <b style="font-size:15px;display:block;margin-bottom:6px;color:#1AE8B8;">No B2B: prova real (skin in the game)</b>
+          <p style="font-size:13.5px;color:#B8B2A8;line-height:1.5;">Enquanto agências falam de IA em slides, o Oca Studio mostra canal vivo, episódios publicados, retenção medida e motor próprio rodando.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="s-foot">
+    <span class="mono">ARQUITETURA &amp; POSICIONAMENTO</span>
+    <span class="mono">PÁGINA 03 / 08</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 4: SISTEMA DE MARCA & USO ==================== -->
+<section class="slide">
+  <div class="s-top">
+    <div class="s-top-brand">
+      <svg width="24" height="19" viewBox="30 84 540 432" fill="none"><path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#F4F0E8"/><circle cx="300" cy="412" r="38" fill="#E8432D"/></svg>
+      <span>OCA STUDIO</span>
+    </div>
+    <span class="mono" style="color:#9E988E;">03 · SÍMBOLO OCA REC &amp; REGRAS DE USO</span>
+  </div>
+
+  <div class="g-3" style="align-items:stretch;">
+    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+      <span class="mono" style="color:#9E988E;">SÍMBOLO OFICIAL · PROPORÇÃO 5:4</span>
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 0;">
+        <svg width="220" height="176" viewBox="30 84 540 432" fill="none">
+          <path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#F4F0E8"/>
+          <circle cx="300" cy="412" r="38" fill="#E8432D"/>
+        </svg>
+        <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:28px;letter-spacing:0.14em;margin-top:20px;">OCA STUDIO</div>
+      </div>
+      <p style="font-size:13px;color:#A8A298;line-height:1.45;">Arco da oca brasileira + porta aberta + ponto circular <b>REC</b> (fogueira, lente de câmera e núcleo de IA).</p>
+    </div>
+
+    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+      <span class="mono" style="color:#9E988E;">MALHA CONSTRUTIVA &amp; RESPIRO (20%)</span>
+      <div style="display:flex;align-items:center;justify-content:center;padding:8px 0;">
+        <svg width="310" height="250" viewBox="0 0 600 560" fill="none">
+          <rect x="20" y="34" width="560" height="492" stroke="#1AE8B8" stroke-opacity="0.55" stroke-dasharray="6 6" stroke-width="2"/>
+          <line x1="300" y1="20" x2="300" y2="540" stroke="#F4F0E8" stroke-opacity="0.18" stroke-width="1.5"/>
+          <line x1="10" y1="412" x2="590" y2="412" stroke="#E8432D" stroke-opacity="0.35" stroke-dasharray="4 4" stroke-width="1.5"/>
+          <path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#F4F0E8" fill-opacity="0.14" stroke="#F4F0E8" stroke-width="2.5"/>
+          <circle cx="300" cy="352" r="93" stroke="#D4A153" stroke-opacity="0.5" stroke-dasharray="5 5" stroke-width="1.5"/>
+          <circle cx="300" cy="412" r="38" fill="#E8432D" fill-opacity="0.35" stroke="#E8432D" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9E988E;">
+        <span>ESPESSURA: 172u</span><span>MÍN.: 16px</span><span>PONTO: Ø 76u</span>
+      </div>
+    </div>
+
+    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+      <span class="mono" style="color:#9E988E;">VERSÕES OFICIAIS DE APLICAÇÃO</span>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;flex:1;">
+        <div style="background:#F4F0E8;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;">
+          <svg width="76" height="61" viewBox="30 84 540 432" fill="none"><path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#0D0C0B"/><circle cx="300" cy="412" r="38" fill="#E8432D"/></svg>
+          <span class="mono" style="font-size:10px;color:#0D0C0B;">LIGHT / B2B</span>
+        </div>
+        <div style="background:#1F1D1B;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;">
+          <svg width="76" height="61" viewBox="30 84 540 432" fill="none" opacity="0.65"><path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#FFFFFF"/><circle cx="300" cy="412" r="38" fill="#FFFFFF"/></svg>
+          <span class="mono" style="font-size:10px;color:#CFC8BC;">MARCA D'ÁGUA</span>
+        </div>
+        <div style="background:#E8432D;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;">
+          <svg width="76" height="61" viewBox="30 84 540 432" fill="none"><path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#F4F0E8"/><circle cx="300" cy="412" r="38" fill="#0D0C0B"/></svg>
+          <span class="mono" style="font-size:10px;color:#F4F0E8;">SELO BRASA</span>
+        </div>
+        <div style="background:#0D0C0B;border:1px solid #2A2724;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;">
+          <div style="width:66px;height:66px;border-radius:50%;background:#181715;border:1px solid #2E2B28;display:flex;align-items:center;justify-content:center;">
+            <svg width="42" height="34" viewBox="30 84 540 432" fill="none"><path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#F4F0E8"/><circle cx="300" cy="412" r="38" fill="#E8432D"/></svg>
+          </div>
+          <span class="mono" style="font-size:10px;color:#CFC8BC;">AVATAR REDES</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="g-2">
+    <div class="card">
+      <span class="mono" style="color:#1AE8B8;">✓ SEMPRE FAZER</span>
+      <p style="font-size:14.5px;color:#CFC8BC;line-height:1.7;margin-top:10px;">
+        • Manter o logo simples em no máximo 3 cores (Carvão, Linho e Barro Brasa) ou 1 cor em marca d'água.<br>
+        • Preservar área de respiro mínima de 20% em torno de todo o arco da Oca.<br>
+        • Garantir alto contraste entre o símbolo e a cena de fundo em capas e vídeos.
+      </p>
+    </div>
+    <div class="card">
+      <span class="mono" style="color:#E8432D;">✕ NUNCA FAZER</span>
+      <p style="font-size:14.5px;color:#CFC8BC;line-height:1.7;margin-top:10px;">
+        • Nunca aplicar degradê neon, 3D brilhante, contorno extra ou sombra pesada no símbolo.<br>
+        • Nunca esticar, rotacionar ou deslocar o ponto REC fora do eixo central do portal.<br>
+        • Nunca colar blocos grandes de Barro Brasa e Turquesa IA lado a lado sem respiro neutro.
+      </p>
+    </div>
+  </div>
+
+  <div class="s-foot">
+    <span class="mono">SISTEMA DE MARCA &amp; REGRAS DE USO</span>
+    <span class="mono">PÁGINA 04 / 08</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 5: PALETA & TIPOGRAFIA ==================== -->
+<section class="slide">
+  <div class="s-top">
+    <div class="s-top-brand">
+      <svg width="24" height="19" viewBox="30 84 540 432" fill="none"><path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#F4F0E8"/><circle cx="300" cy="412" r="38" fill="#E8432D"/></svg>
+      <span>OCA STUDIO</span>
+    </div>
+    <span class="mono" style="color:#9E988E;">04 · PALETA “RAIZ &amp; FUTURO” &amp; TIPOGRAFIA</span>
+  </div>
+
+  <div class="g-5">
+    <div>
+      <div class="sw-box" style="background:#0D0C0B;border-color:#2E2B28;"><span class="mono" style="color:#9E988E;">60%</span><span class="mono" style="color:#F4F0E8;">#0D0C0B</span></div>
+      <b style="font-size:15px;">Carvão Quente</b>
+      <p style="font-size:12.5px;color:#9E988E;margin-top:4px;">RGB 13, 12, 11 · Base principal de estúdio, cinema e site dark.</p>
+    </div>
+    <div>
+      <div class="sw-box" style="background:#F4F0E8;color:#0D0C0B;"><span class="mono">25%</span><span class="mono">#F4F0E8</span></div>
+      <b style="font-size:15px;">Linho Brasil</b>
+      <p style="font-size:12.5px;color:#9E988E;margin-top:4px;">RGB 244, 240, 232 · Base afetiva, textos claros, B2B e Em Off.</p>
+    </div>
+    <div>
+      <div class="sw-box" style="background:#E8432D;color:#F4F0E8;"><span class="mono">8%</span><span class="mono">#E8432D</span></div>
+      <b style="font-size:15px;">Barro Brasa</b>
+      <p style="font-size:12.5px;color:#9E988E;margin-top:4px;">RGB 232, 67, 45 · Ponto REC, Presente e Cotidiano &amp; Humor.</p>
+    </div>
+    <div>
+      <div class="sw-box" style="background:#D4A153;color:#0D0C0B;"><span class="mono">4%</span><span class="mono">#D4A153</span></div>
+      <b style="font-size:15px;">Ocre Sol</b>
+      <p style="font-size:12.5px;color:#9E988E;margin-top:4px;">RGB 212, 161, 83 · Passado, memória afetiva e Mistérios BR.</p>
+    </div>
+    <div>
+      <div class="sw-box" style="background:#1AE8B8;color:#0D0C0B;"><span class="mono">3%</span><span class="mono">#1AE8B8</span></div>
+      <b style="font-size:15px;">Turquesa IA</b>
+      <p style="font-size:12.5px;color:#9E988E;margin-top:4px;">RGB 26, 232, 184 · Futuro, IA e B2B (no claro usar #0D8C72).</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;margin-bottom:18px;">
+      <span class="mono" style="color:#9E988E;">SISTEMA TIPOGRÁFICO · GOOGLE FONTS (100% GRATUITAS)</span>
+      <span class="mono" style="color:#1AE8B8;">UNBOUNDED + PLUS JAKARTA SANS + IBM PLEX MONO</span>
+    </div>
+    <div class="g-3">
+      <div style="background:#0D0C0B;border:1px solid #262421;border-radius:14px;padding:22px;">
+        <span class="mono" style="color:#E8432D;">DISPLAY &amp; MARCA</span>
+        <div style="font-family:'Unbounded',sans-serif;font-weight:800;font-size:32px;margin:14px 0 8px;">Unbounded</div>
+        <div style="font-family:'Unbounded',sans-serif;font-weight:700;font-size:15px;color:#CFC8BC;margin-bottom:10px;">Aa Bb Cc 0123</div>
+        <p style="font-size:12.5px;color:#9E988E;">Wordmark OCA STUDIO, manchetes de thumbnails, títulos de site e vinhetas.</p>
+      </div>
+      <div style="background:#0D0C0B;border:1px solid #262421;border-radius:14px;padding:22px;">
+        <span class="mono" style="color:#F4F0E8;">CORPO &amp; LEGENDAS</span>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:32px;margin:14px 0 8px;">Plus Jakarta</div>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:400;font-size:16px;color:#CFC8BC;margin-bottom:10px;">Leitura clara, próxima e humana.</div>
+        <p style="font-size:12.5px;color:#9E988E;">Textos longos, descrições do canal, legendas de vídeo e propostas B2B.</p>
+      </div>
+      <div style="background:#0D0C0B;border:1px solid #262421;border-radius:14px;padding:22px;">
+        <span class="mono" style="color:#1AE8B8;">TAGS, SÉRIES &amp; IA</span>
+        <div style="font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:28px;margin:14px 0 8px;color:#1AE8B8;">IBM Plex Mono</div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:14px;color:#CFC8BC;margin-bottom:10px;">EP.02 · R$ 13,20 · IA</div>
+        <p style="font-size:12.5px;color:#9E988E;">Etiquetas de editoria, dados de episódios, bastidores e interface técnica.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="s-foot">
+    <span class="mono">PALETA DE CORES &amp; TIPOGRAFIA</span>
+    <span class="mono">PÁGINA 05 / 08</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 6: PORTFÓLIO DE PROJETOS (ESTILO FLYMEDIA) ==================== -->
+<section class="slide">
+  <div class="s-top">
+    <div class="s-top-brand">
+      <svg width="24" height="19" viewBox="30 84 540 432" fill="none"><path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#F4F0E8"/><circle cx="300" cy="412" r="38" fill="#E8432D"/></svg>
+      <span>OCA STUDIO</span>
+    </div>
+    <span class="mono" style="color:#9E988E;">05 · PROJETOS &amp; ECOSSISTEMA</span>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+    <div>
+      <div class="s-title">Universo de Projetos &amp; Séries</div>
+      <p class="s-lead">Frentes reais em produção e desenvolvimento sob o guarda-chuva do Oca Studio.</p>
+    </div>
+    <span class="mono" style="color:#1AE8B8;">6 FRENTES CRIATIVAS + BRAÇO B2B</span>
+  </div>
+
+  <div class="g-3" style="flex:1;margin:18px 0;">
+    <div class="p-card">
+      <span class="p-tag" style="background:rgba(232,67,45,0.18);color:#FF7966;border:1px solid rgba(232,67,45,0.4);">● COTIDIANO &amp; HUMOR</span>
+      <div class="p-title">Se Vira, Tico</div>
+      <p class="p-desc">Comédia romântica animada em 2D sobre trabalho, relacionamentos e perrengues reconhecíveis do cotidiano brasileiro.</p>
+      <div class="p-meta"><span>ANIMAÇÃO 2D</span><span>T1 CONCLUÍDA (6 EPS)</span></div>
+    </div>
+    <div class="p-card">
+      <span class="p-tag" style="background:rgba(232,67,45,0.18);color:#FF7966;border:1px solid rgba(232,67,45,0.4);">● COTIDIANO &amp; HUMOR</span>
+      <div class="p-title">Demitido Antes do GTA</div>
+      <p class="p-desc">Spin-off interativo em visual HQ + 3D acompanhando a sobrevivência financeira com R$ 13,20 até o lançamento do GTA 6.</p>
+      <div class="p-meta"><span>HQ + 3D · VERTICAL</span><span>DIAS 01–04 ENTREGUES</span></div>
+    </div>
+    <div class="p-card">
+      <span class="p-tag" style="background:rgba(244,240,232,0.12);color:#F4F0E8;border:1px solid rgba(244,240,232,0.28);">● REFLEXÕES &amp; ENSAIOS</span>
+      <div class="p-title">Em Off</div>
+      <p class="p-desc">“Tese, mapa e absurdo, sem rosto.” Ensaios animados sobre vida adulta, pressa, escolhas e cultura contemporânea.</p>
+      <div class="p-meta"><span>ENSAIO ANIMADO</span><span>PRÉ-PRODUÇÃO</span></div>
+    </div>
+    <div class="p-card">
+      <span class="p-tag" style="background:rgba(212,161,83,0.18);color:#E6BA71;border:1px solid rgba(212,161,83,0.38);">● MISTÉRIOS &amp; HISTÓRIAS</span>
+      <div class="p-title">Mistérios do Brasil</div>
+      <p class="p-desc">Fatos brasileiros inacreditáveis investigados em formato explicativo — Apagão de 2001, Plano Collor e ET de Varginha.</p>
+      <div class="p-meta"><span>INVESTIGATIVO</span><span>LABORATÓRIO V4</span></div>
+    </div>
+    <div class="p-card">
+      <span class="p-tag" style="background:rgba(212,161,83,0.18);color:#E6BA71;border:1px solid rgba(212,161,83,0.38);">● LABORATÓRIO CRIATIVO</span>
+      <div class="p-title">Filmes &amp; Novas Histórias</div>
+      <p class="p-desc">Frente de exploração de novos quadros animados: análises de cinema (“Vale a pena?”) e narrativas curtas de alto impacto.</p>
+      <div class="p-meta"><span>EXPERIMENTAL</span><span>EM EXPLORAÇÃO</span></div>
+    </div>
+    <div class="p-card" style="border-color:rgba(26,232,184,0.3);">
+      <span class="p-tag" style="background:rgba(26,232,184,0.15);color:#1AE8B8;border:1px solid rgba(26,232,184,0.38);">● BASTIDORES &amp; IA</span>
+      <div class="p-title">Motor Oca &amp; Bastidores</div>
+      <p class="p-desc">Transparência total sobre como um criador solo constrói pipeline próprio de roteiro, animação, voz e render com IA.</p>
+      <div class="p-meta"><span>OPEN PROCESS</span><span>CONTÍNUO</span></div>
+    </div>
+  </div>
+
+  <div class="s-foot">
+    <span class="mono">PORTFÓLIO DE PROJETOS · MODELO A</span>
+    <span class="mono">PÁGINA 06 / 08</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 7: CANAL YOUTUBE, CAPAS & VÍDEO ==================== -->
+<section class="slide">
+  <div class="s-top">
+    <div class="s-top-brand">
+      <svg width="24" height="19" viewBox="30 84 540 432" fill="none"><path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#F4F0E8"/><circle cx="300" cy="412" r="38" fill="#E8432D"/></svg>
+      <span>OCA STUDIO</span>
+    </div>
+    <span class="mono" style="color:#9E988E;">06 · EXEMPLOS DE APLICAÇÃO (YOUTUBE &amp; VÍDEO)</span>
+  </div>
+
+  <div class="g-2" style="flex:1;margin:18px 0;align-items:stretch;">
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <span class="mono" style="color:#E8432D;">CANAL YOUTUBE + GRADE DE CAPAS DAS 4 EDITORIAS</span>
+      <div class="img-frame" style="flex:1;">
+        <img src="identidade/02-mockup-canal-youtube.png" alt="Mockup Canal YouTube" style="object-fit:contain;background:#0F0F0F;">
+      </div>
+      <p style="font-size:13px;color:#A8A298;">Tag de editoria + mini símbolo Oca + manchete de 2–4 palavras em <b>Unbounded</b> + filete de 4px na base.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <span class="mono" style="color:#1AE8B8;">MOLDURA DE ASSINATURA EM VÍDEO (16:9 E 9:16)</span>
+      <div class="img-frame" style="flex:1;">
+        <img src="identidade/04-mockup-video-assinatura.png" alt="Moldura de Assinatura em Vídeo" style="object-fit:contain;background:#0D0C0B;">
+      </div>
+      <p style="font-size:13px;color:#A8A298;"><b>Intro 0s</b> (direto no gancho para proteger retenção) · marca d'água branca 40% no canto superior direito · vinheta final limpa de 2s.</p>
+    </div>
+  </div>
+
+  <div class="s-foot">
+    <span class="mono">APLICAÇÕES PRÁTICAS · CANAL &amp; AUDIOVISUAL</span>
+    <span class="mono">PÁGINA 07 / 08</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 8: OCA STUDIO PARA EMPRESAS (B2B · LIGHT) ==================== -->
+<section class="slide slide-light">
+  <div class="s-top">
+    <div class="s-top-brand">
+      <svg width="24" height="19" viewBox="30 84 540 432" fill="none"><path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#0D0C0B"/><circle cx="300" cy="412" r="38" fill="#E8432D"/></svg>
+      <span>OCA STUDIO</span>
+    </div>
+    <span class="mono" style="color:#0D8C72;font-weight:600;">07 · VISÃO DE FUTURO &amp; B2B</span>
+  </div>
+
+  <div class="g-2" style="align-items:center;margin:auto 0;">
+    <div>
+      <span class="mono" style="color:#0D8C72;font-weight:600;">● OCA STUDIO PARA EMPRESAS</span>
+      <h2 style="font-family:'Unbounded',sans-serif;font-weight:900;font-size:52px;line-height:1.02;margin:18px 0 20px;">Levamos o nosso motor de IA para a sua marca.</h2>
+      <p class="s-lead" style="margin-bottom:28px;">Não vendemos slides sobre o futuro da IA — nós criamos, testamos e publicamos histórias todos os dias. No braço corporativo do Oca Studio, ajudamos empresas a produzir conteúdo animado, personagens proprietários e workflows de IA com direção criativa brasileira.</p>
+      <div style="display:inline-flex;align-items:center;gap:14px;background:#0D0C0B;color:#F4F0E8;padding:14px 26px;border-radius:999px;font-weight:700;font-size:15px;">
+        <span style="width:9px;height:9px;border-radius:50%;background:#E8432D;display:inline-block;"></span>
+        Raiz brasileira. Futuro em movimento.
+      </div>
+    </div>
+
+    <div class="g-2" style="gap:16px;">
+      <div class="card-light">
+        <span class="mono" style="color:#E8432D;">01 · PRODUÇÃO</span>
+        <div class="mvv-h" style="font-size:17px;">Conteúdo &amp; Animação</div>
+        <p style="font-size:13.5px;color:#4E4942;line-height:1.5;">Vídeos curtos, campanhas e séries animadas sob medida com velocidade de estúdio nativo em IA.</p>
+      </div>
+      <div class="card-light">
+        <span class="mono" style="color:#D4A153;">02 · IDENTIDADE</span>
+        <div class="mvv-h" style="font-size:17px;">Personagens de Marca</div>
+        <p style="font-size:13.5px;color:#4E4942;line-height:1.5;">Mascotes e IPs recorrentes consistentes em visual, voz e narrativa em múltiplos formatos.</p>
+      </div>
+      <div class="card-light">
+        <span class="mono" style="color:#0D8C72;">03 · ESCALA</span>
+        <div class="mvv-h" style="font-size:17px;">Workflow &amp; Treinamento</div>
+        <p style="font-size:13.5px;color:#4E4942;line-height:1.5;">Estruturação de pipelines de IA para times internos de marketing e criação produzirem em escala.</p>
+      </div>
+      <div class="card-light">
+        <span class="mono" style="color:#0D0C0B;">04 · QUALIDADE</span>
+        <div class="mvv-h" style="font-size:17px;">Direção Humana</div>
+        <p style="font-size:13.5px;color:#4E4942;line-height:1.5;">Roteiro, ritmo, retenção e acabamento editorial — tecnologia acelera, quem garante a alma é a direção.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="s-foot">
+    <span class="mono">OCA STUDIO · BRAND BOOK OFICIAL v1.0</span>
+    <span class="mono">PÁGINA 08 / 08</span>
+  </div>
+</section>
+
+</body>
+</html>

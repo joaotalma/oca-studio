@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 680" fill="none">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@700&amp;display=swap');
+      .wm { font-family: 'Unbounded', 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 74px; letter-spacing: 0.14em; fill: #0D0C0B; text-anchor: middle; }
+    </style>
+  </defs>
+  <g transform="translate(130, 18) scale(0.9)">
+    <path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#0D0C0B"/>
+    <circle cx="300" cy="412" r="38" fill="#E8432D"/>
+  </g>
+  <text x="400" y="610" class="wm">OCA STUDIO</text>
+</svg>

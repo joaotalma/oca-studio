@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Rhizo — UI Desktop Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Shippori+Mincho:wght@500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0A0A;
+    --surface: #121212;
+    --surface-2: #1A1A1A;
+    --border: #242424;
+    --text: #F5F5F3;
+    --muted: #8A8A85;
+    --dim: #52524E;
+    --ok: #4ADE80;
+    --warn: #E0A85A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1440px;
+    height: 884px;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .app {
+    display: grid;
+    grid-template-columns: 248px 1fr;
+    width: 1440px;
+    height: 884px;
+  }
+  /* Sidebar */
+  .sidebar {
+    background: #0D0D0D;
+    border-right: 1px solid var(--border);
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px 26px;
+    border-bottom: 1px solid #1C1C1C;
+    margin-bottom: 22px;
+  }
+  .brand img {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+  }
+  .brand-name {
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    letter-spacing: 0.22em;
+    color: var(--text);
+  }
+  .nav-group-label {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dim);
+    padding: 0 10px 8px;
+    margin-top: 18px;
+  }
+  .nav-group-label:first-of-type { margin-top: 0; }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .nav-item.active {
+    background: var(--surface-2);
+    color: var(--text);
+    font-weight: 500;
+    border: 1px solid #2A2A2A;
+  }
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-icon {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.6;
+    opacity: 0.85;
+  }
+  .badge {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    color: var(--muted);
+    background: #1B1B1B;
+    border: 1px solid #292929;
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+  .badge.warn { color: var(--warn); border-color: rgba(224,168,90,0.3); background: rgba(224,168,90,0.08); }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .dot.ok { background: var(--ok); box-shadow: 0 0 8px rgba(74,222,128,0.45); }
+  .dot.warn { background: var(--warn); }
+  .dot.neutral { background: #52524E; }
+
+  .sidebar-footer {
+    border-top: 1px solid #1C1C1C;
+    padding-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11.5px;
+    color: var(--muted);
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .status-pill {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  /* Main content */
+  .main {
+    padding: 34px 40px 34px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    background: radial-gradient(circle at 85% 10%, rgba(255,255,255,0.025), transparent 45%), var(--bg);
+  }
+  .topbar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #1B1B1B;
+  }
+  .page-title {
+    font-family: "Shippori Mincho", Georgia, serif;
+    font-size: 38px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+  }
+  .page-sub {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .top-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .date-mono {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+  .cmd-btn {
+    background: var(--text);
+    color: #0A0A0A;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .cmd-kbd {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    background: rgba(0,0,0,0.12);
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  /* Bento layout */
+  .bento {
+    display: grid;
+    grid-template-columns: 1.08fr 1.02fr 1.15fr;
+    grid-template-rows: 1fr 0.92fr;
+    gap: 18px;
+    flex: 1;
+    min-height: 0;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .card.graph-card {
+    grid-row: span 2;
+    padding: 22px;
+    justify-content: space-between;
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .card-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: 0.01em;
+  }
+  .card-meta {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    color: var(--dim);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .focus-quote {
+    font-family: "Shippori Mincho", serif;
+    font-size: 20px;
+    line-height: 1.42;
+    color: #EAEAE6;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+  }
+  .chip {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11.5px;
+    color: #C8C8C2;
+    background: var(--surface-2);
+    border: 1px solid #292929;
+    padding: 5px 10px;
+    border-radius: 7px;
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-top: 2px;
+  }
+  .row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13.5px;
+    line-height: 1.38;
+    color: #D4D4CE;
+  }
+  .row.done { color: var(--dim); text-decoration: line-through; }
+  .check {
+    width: 15px;
+    height: 15px;
+    border-radius: 4px;
+    border: 1.4px solid #3C3C38;
+    margin-top: 2px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+  }
+  .check.ok {
+    border-color: var(--ok);
+    background: rgba(74,222,128,0.14);
+    color: var(--ok);
+    font-size: 10px;
+  }
+
+  .ponte-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #161616;
+    border: 1px solid #222222;
+  }
+  .ponte-name {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    color: var(--text);
+  }
+  .ponte-desc {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .agent-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #161616;
+    border: 1px solid #222222;
+  }
+  .agent-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .agent-name { font-size: 13.5px; font-weight: 500; color: var(--text); }
+  .agent-role { font-size: 11.5px; color: var(--muted); }
+  .agent-tag {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    color: var(--ok);
+  }
+
+  .graph-svg {
+    width: 100%;
+    flex: 1;
+  }
+  .graph-footer {
+    display: flex;
+    justify-content: space-between;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    color: var(--muted);
+    padding-top: 12px;
+    border-top: 1px solid #1E1E1E;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div>
+      <div class="brand">
+        <img src="../app/rhizo-app-icon-1024.png" alt="Rhizo">
+        <span class="brand-name">RHIZO</span>
+      </div>
+
+      <div class="nav-group-label">Núcleo</div>
+      <div class="nav-item active">
+        <span class="nav-left">
+          <svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          Lousa
+        </span>
+        <span class="badge">Hoje</span>
+      </div>
+      <div class="nav-item">
+        <span class="nav-left">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M4 13h4l2 3h4l2-3h4"/><path d="M5 5h14l2 8v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6l2-8z"/></svg>
+          Inbox
+        </span>
+        <span class="badge warn">3</span>
+      </div>
+      <div class="nav-item">
+        <span class="nav-left">
+          <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.2 7.2 15.5 7"/><path d="M7.3 8.2 10.8 15.8"/><path d="M16.8 9.2 13.2 15.8"/></svg>
+          Grafo
+        </span>
+        <span class="badge">26</span>
+      </div>
+      <div class="nav-item">
+        <span class="nav-left">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M4 16c4-8 12-8 16 0"/><path d="M7 16v3"/><path d="M17 16v3"/></svg>
+          Pontes
+        </span>
+        <span class="badge">8</span>
+      </div>
+
+      <div class="nav-group-label">Áreas</div>
+      <div class="nav-item"><span class="nav-left"><span class="dot ok"></span>Projetos</span><span class="badge">Oca</span></div>
+      <div class="nav-item"><span class="nav-left"><span class="dot neutral"></span>HomeLab</span></div>
+      <div class="nav-item"><span class="nav-left"><span class="dot neutral"></span>Faculdade</span></div>
+      <div class="nav-item"><span class="nav-left"><span class="dot neutral"></span>Vida</span></div>
+    </div>
+
+    <div class="sidebar-footer">
+      <span class="status-pill"><span class="dot ok"></span>Agentes prontos</span>
+      <span>v1.0</span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 class="page-title">Lousa</h1>
+        <p class="page-sub">Segundo cérebro · prioridades, brotos e pontes numa só tela.</p>
+      </div>
+      <div class="top-right">
+        <span class="date-mono">2026 · 12 · 05</span>
+        <div class="cmd-btn">Conecte o Inbox <span class="cmd-kbd">⌘K</span></div>
+      </div>
+    </header>
+
+    <section class="bento">
+      <!-- Card 1: Foco agora -->
+      <article class="card">
+        <div class="card-head">
+          <span class="card-title"><span class="dot ok"></span>Agora em foco</span>
+          <span class="card-meta">S4 · Ativo</span>
+        </div>
+        <p class="focus-quote">“Raízes firmes sustentam o ritmo: rascunhe sem atrito e conecte depois.”</p>
+        <div class="chips">
+          <span class="chip">[[Oca_Studio]]</span>
+          <span class="chip">[[HomeLab]]</span>
+          <span class="chip">[[Ritual_Semanal]]</span>
+        </div>
+      </article>
+
+      <!-- Card 2: Pendências -->
+      <article class="card">
+        <div class="card-head">
+          <span class="card-title"><span class="dot warn"></span>Pendências vivas</span>
+          <span class="card-meta">3 abertas</span>
+        </div>
+        <div class="list">
+          <div class="row"><span class="check"></span>Conectar 3 notas novas do Inbox</div>
+          <div class="row"><span class="check"></span>Aplicar logo 根 no app do Rhizo</div>
+          <div class="row"><span class="check"></span>Definir próxima pauta do Em Off</div>
+          <div class="row done"><span class="check ok">✓</span>Backup diário HD + Drive verificado</div>
+        </div>
+      </article>
+
+      <!-- Card 3: Grafo (tall right) -->
+      <article class="card graph-card">
+        <div class="card-head">
+          <span class="card-title"><span class="dot ok"></span>Grafo de conexões</span>
+          <span class="card-meta">根 · Centro</span>
+        </div>
+        <svg class="graph-svg" viewBox="0 0 380 430">
+          <!-- edges -->
+          <g stroke="#2C2C2A" stroke-width="1.2">
+            <line x1="190" y1="205" x2="90" y2="95"/>
+            <line x1="190" y1="205" x2="295" y2="108"/>
+            <line x1="190" y1="205" x2="88" y2="325"/>
+            <line x1="190" y1="205" x2="292" y2="318"/>
+            <line x1="90" y1="95" x2="295" y2="108"/>
+            <line x1="90" y1="95" x2="50" y2="210"/>
+            <line x1="295" y1="108" x2="335" y2="220"/>
+            <line x1="88" y1="325" x2="292" y2="318"/>
+            <line x1="190" y1="205" x2="195" y2="55"/>
+            <line x1="292" y1="318" x2="190" y2="385"/>
+          </g>
+          <!-- active bridge edge -->
+          <line x1="190" y1="205" x2="90" y2="95" stroke="#4ADE80" stroke-opacity="0.45" stroke-width="1.6"/>
+          <!-- minor nodes -->
+          <circle cx="50" cy="210" r="4" fill="#141414" stroke="#52524E" stroke-width="1.4"/>
+          <circle cx="335" cy="220" r="4" fill="#141414" stroke="#52524E" stroke-width="1.4"/>
+          <circle cx="195" cy="55" r="4" fill="#141414" stroke="#52524E" stroke-width="1.4"/>
+          <circle cx="190" cy="385" r="4" fill="#141414" stroke="#E0A85A" stroke-width="1.4"/>
+
+          <!-- area nodes -->
+          <circle cx="90" cy="95" r="7" fill="#F5F5F3"/>
+          <circle cx="295" cy="108" r="6" fill="#141414" stroke="#F5F5F3" stroke-width="1.8"/>
+          <circle cx="88" cy="325" r="6" fill="#141414" stroke="#A1A19C" stroke-width="1.6"/>
+          <circle cx="292" cy="318" r="6" fill="#141414" stroke="#A1A19C" stroke-width="1.6"/>
+
+          <!-- center Rhizo node -->
+          <circle cx="190" cy="205" r="22" fill="#4ADE80" fill-opacity="0.10"/>
+          <circle cx="190" cy="205" r="9" fill="#4ADE80"/>
+
+          <!-- labels -->
+          <g font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#C8C8C2">
+            <text x="90" y="76" text-anchor="middle" fill="#F5F5F3">Projetos</text>
+            <text x="295" y="90" text-anchor="middle">HomeLab</text>
+            <text x="88" y="352" text-anchor="middle">Faculdade</text>
+            <text x="292" y="345" text-anchor="middle">Vida</text>
+            <text x="190" y="238" text-anchor="middle" fill="#4ADE80" font-weight="500">Rhizo</text>
+            <text x="190" y="410" text-anchor="middle" fill="#E0A85A" font-size="10.5">Inbox (3)</text>
+          </g>
+        </svg>
+        <div class="graph-footer">
+          <span>18 brotos · 8 pontes</span>
+          <span>5 áreas</span>
+        </div>
+      </article>
+
+      <!-- Card 4: Pontes recentes -->
+      <article class="card">
+        <div class="card-head">
+          <span class="card-title">Pontes recentes</span>
+          <span class="card-meta">8 / 10 meta</span>
+        </div>
+        <div class="ponte-item">
+          <span class="ponte-name">Projetos × HomeLab</span>
+          <span class="ponte-desc">Backup diário sincronizado no Drive e HD</span>
+        </div>
+        <div class="ponte-item">
+          <span class="ponte-name">Faculdade × Projetos</span>
+          <span class="ponte-desc">Rotina única de estudo e produção criativa</span>
+        </div>
+      </article>
+
+      <!-- Card 5: Agentes -->
+      <article class="card">
+        <div class="card-head">
+          <span class="card-title">Agentes do sistema</span>
+          <span class="card-meta">Ativos</span>
+        </div>
+        <div class="agent-row">
+          <div class="agent-info">
+            <span class="dot ok"></span>
+            <div>
+              <div class="agent-name">Rhizo · Curador</div>
+              <div class="agent-role">Conecta Inbox, pontes e Lousa</div>
+            </div>
+          </div>
+          <span class="agent-tag">online</span>
+        </div>
+        <div class="agent-row">
+          <div class="agent-info">
+            <span class="dot ok"></span>
+            <div>
+              <div class="agent-name">Oca Studio · Arte</div>
+              <div class="agent-role">Identidade visual e direção</div>
+            </div>
+          </div>
+          <span class="agent-tag">ativo</span>
+        </div>
+      </article>
+    </section>
+  </main>
+</div>
+</body>
+</html>

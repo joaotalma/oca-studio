@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Oca Studio — Brand Board Oficial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1600px;
+    background: #0D0C0B;
+    color: #F4F0E8;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    padding: 48px;
+    overflow: hidden;
+  }
+  .hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #242220;
+    margin-bottom: 30px;
+  }
+  .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #9E988E;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: #9E988E;
+    text-align: right;
+    line-height: 1.6;
+  }
+  .row {
+    display: grid;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+  .row-1 { grid-template-columns: 1.25fr 1fr 0.95fr; }
+  .row-2 { grid-template-columns: 1.15fr 1fr; }
+  .row-3 { grid-template-columns: 1fr 1fr; margin-bottom: 0; }
+  .box {
+    background: #151412;
+    border: 1px solid #242220;
+    border-radius: 18px;
+    padding: 24px;
+    position: relative;
+  }
+  .box-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #9E988E;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+  }
+  /* Primary Hero Logo */
+  .hero-logo {
+    background: #0D0C0B;
+    border: 1px solid #242220;
+    border-radius: 14px;
+    height: 290px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+  }
+  .wm-lg {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: 32px;
+    letter-spacing: 0.14em;
+  }
+  .wm-sub {
+    font-size: 13.5px;
+    color: #A8A298;
+  }
+  /* Construction Grid */
+  .grid-stage {
+    background: #0D0C0B;
+    border: 1px solid #242220;
+    border-radius: 14px;
+    height: 290px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .grid-notes {
+    position: absolute;
+    bottom: 12px;
+    left: 16px;
+    right: 16px;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: #8E887E;
+  }
+  /* Variations */
+  .vars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    height: 290px;
+  }
+  .var-tile {
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid #242220;
+    position: relative;
+  }
+  .var-cap {
+    position: absolute;
+    bottom: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.65;
+  }
+  /* Palette */
+  .palette-list {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .pal-chip {
+    height: 86px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.12);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: flex-end;
+    padding: 8px 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+  }
+  .pal-name { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+  .pal-hex { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #A6A097; }
+  .pal-role { font-size: 11px; color: #847E75; margin-top: 3px; }
+  .ratio-bar {
+    height: 12px;
+    border-radius: 999px;
+    overflow: hidden;
+    display: flex;
+    border: 1px solid #2A2724;
+  }
+  .ratio-legend {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    color: #9E988E;
+  }
+  /* Typography */
+  .type-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .type-row {
+    background: #0D0C0B;
+    border: 1px solid #242220;
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .type-sample-1 { font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: 0.03em; }
+  .type-sample-2 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 500; font-size: 20px; color: #E2DDD4; }
+  .type-sample-3 { font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 15px; letter-spacing: 0.1em; color: #1AE8B8; }
+  .type-info { text-align: right; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #8E887E; line-height: 1.5; }
+  /* Rules */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .rule-card {
+    background: #0D0C0B;
+    border: 1px solid #242220;
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .rule-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .rule-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 12.5px;
+    color: #C8C2B8;
+    line-height: 1.4;
+  }
+  /* Mission Vision Values mini strip */
+  .mvv-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .mvv-card {
+    background: #0D0C0B;
+    border: 1px solid #242220;
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .mvv-k {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .mvv-p {
+    font-size: 12.5px;
+    color: #D2CCC1;
+    line-height: 1.48;
+  }
+</style>
+</head>
+<body>
+  <div class="hdr">
+    <div>
+      <div class="kicker">BRAND BOARD OFICIAL · IDENTIDADE VISUAL v1.0</div>
+      <h1>OCA STUDIO</h1>
+    </div>
+    <div class="meta">
+      TERRITÓRIO: ORGÂNICO-TECH BRASILEIRO · RAIZ &amp; FUTURO<br>
+      ARQUITETURA: MODELO A (MARCA ÚNICA · CANAL → PRODUTORA IA → BRAND PRINCIPAL)
+    </div>
+  </div>
+
+  <!-- Row 1: Hero + Construction Grid + Variations -->
+  <div class="row row-1">
+    <div class="box">
+      <div class="box-label"><span>01 · MARCA PRINCIPAL</span><span>LOCKUP VERTICAL</span></div>
+      <div class="hero-logo">
+        <svg width="182" height="145" viewBox="30 84 540 432" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#F4F0E8"/>
+          <circle cx="300" cy="412" r="38" fill="#E8432D"/>
+        </svg>
+        <div class="wm-lg">OCA STUDIO</div>
+        <div class="wm-sub">Raiz brasileira. Futuro em movimento.</div>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-label"><span>02 · MALHA &amp; RESPIRO</span><span>PROPORÇÃO 5:4</span></div>
+      <div class="grid-stage">
+        <svg width="290" height="232" viewBox="0 0 600 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Safe area box -->
+          <rect x="20" y="34" width="560" height="492" stroke="#1AE8B8" stroke-opacity="0.45" stroke-dasharray="6 6" stroke-width="2"/>
+          <!-- Center lines -->
+          <line x1="300" y1="20" x2="300" y2="540" stroke="#F4F0E8" stroke-opacity="0.16" stroke-width="1.5"/>
+          <line x1="10" y1="412" x2="590" y2="412" stroke="#E8432D" stroke-opacity="0.3" stroke-dasharray="4 4" stroke-width="1.5"/>
+          <!-- Inner guides -->
+          <line x1="207" y1="88" x2="207" y2="512" stroke="#F4F0E8" stroke-opacity="0.18" stroke-dasharray="4 4" stroke-width="1.5"/>
+          <line x1="393" y1="88" x2="393" y2="512" stroke="#F4F0E8" stroke-opacity="0.18" stroke-dasharray="4 4" stroke-width="1.5"/>
+          <!-- Symbol outline + translucent fill -->
+          <path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#F4F0E8" fill-opacity="0.14" stroke="#F4F0E8" stroke-width="2.5"/>
+          <circle cx="300" cy="352" r="93" stroke="#D4A153" stroke-opacity="0.45" stroke-dasharray="5 5" stroke-width="1.5"/>
+          <circle cx="300" cy="412" r="38" fill="#E8432D" fill-opacity="0.35" stroke="#E8432D" stroke-width="2.5"/>
+        </svg>
+        <div class="grid-notes">
+          <span>RESPIRO MÍN.: 20% (X)</span>
+          <span>ESPESSURA CONST.: 172u</span>
+          <span>PONTO REC: Ø 76u</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-label"><span>03 · VERSÕES OFICIAIS</span><span>4 APLICAÇÕES</span></div>
+      <div class="vars">
+        <div class="var-tile" style="background:#F4F0E8; color:#0D0C0B;">
+          <svg width="82" height="66" viewBox="30 84 540 432" fill="none"><path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#0D0C0B"/><circle cx="300" cy="412" r="38" fill="#E8432D"/></svg>
+          <span class="var-cap">LIGHT / B2B</span>
+        </div>
+        <div class="var-tile" style="background:#1F1D1B; color:#FFFFFF;">
+          <svg width="82" height="66" viewBox="30 84 540 432" fill="none" opacity="0.65"><path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#FFFFFF"/><circle cx="300" cy="412" r="38" fill="#FFFFFF"/></svg>
+          <span class="var-cap">MARCA D'ÁGUA</span>
+        </div>
+        <div class="var-tile" style="background:#E8432D; color:#F4F0E8;">
+          <svg width="82" height="66" viewBox="30 84 540 432" fill="none"><path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#F4F0E8"/><circle cx="300" cy="412" r="38" fill="#0D0C0B"/></svg>
+          <span class="var-cap">SELO BRASA</span>
+        </div>
+        <div class="var-tile" style="background:#0D0C0B; color:#F4F0E8;">
+          <div style="width:74px;height:74px;border-radius:50%;background:#181715;border:1px solid #2E2B28;display:flex;align-items:center;justify-content:center;">
+            <svg width="46" height="37" viewBox="30 84 540 432" fill="none"><path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#F4F0E8"/><circle cx="300" cy="412" r="38" fill="#E8432D"/></svg>
+          </div>
+          <span class="var-cap">AVATAR REDES</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 2: Palette + Typography -->
+  <div class="row row-2">
+    <div class="box">
+      <div class="box-label"><span>04 · PALETA “RAIZ &amp; FUTURO”</span><span>60 / 25 / 10 / 5%</span></div>
+      <div class="palette-list">
+        <div>
+          <div class="pal-chip" style="background:#0D0C0B; color:#9E988E;">60%</div>
+          <div class="pal-name">Carvão Quente</div>
+          <div class="pal-hex">#0D0C0B</div>
+          <div class="pal-role">Base estúdio</div>
+        </div>
+        <div>
+          <div class="pal-chip" style="background:#F4F0E8; color:#0D0C0B;">25%</div>
+          <div class="pal-name">Linho Brasil</div>
+          <div class="pal-hex">#F4F0E8</div>
+          <div class="pal-role">Claro / afetivo</div>
+        </div>
+        <div>
+          <div class="pal-chip" style="background:#E8432D; color:#F4F0E8;">8%</div>
+          <div class="pal-name">Barro Brasa</div>
+          <div class="pal-hex">#E8432D</div>
+          <div class="pal-role">REC / Presente</div>
+        </div>
+        <div>
+          <div class="pal-chip" style="background:#D4A153; color:#0D0C0B;">4%</div>
+          <div class="pal-name">Ocre Sol</div>
+          <div class="pal-hex">#D4A153</div>
+          <div class="pal-role">Passado / Memória</div>
+        </div>
+        <div>
+          <div class="pal-chip" style="background:#1AE8B8; color:#0D0C0B;">3%</div>
+          <div class="pal-name">Turquesa IA</div>
+          <div class="pal-hex">#1AE8B8</div>
+          <div class="pal-role">Futuro / IA / B2B</div>
+        </div>
+      </div>
+      <div class="ratio-bar">
+        <div style="width:60%; background:#0D0C0B;"></div>
+        <div style="width:25%; background:#F4F0E8;"></div>
+        <div style="width:8%; background:#E8432D;"></div>
+        <div style="width:4%; background:#D4A153;"></div>
+        <div style="width:3%; background:#1AE8B8;"></div>
+      </div>
+      <div class="ratio-legend">
+        <span>BASE NEUTRA QUENTE (85%) — LIMPA E ATEMPORAL</span>
+        <span>ACENTOS COM FUNÇÃO (15%) — NUNCA DECORATIVOS</span>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-label"><span>05 · SISTEMA TIPOGRÁFICO</span><span>GOOGLE FONTS (GRATUITAS)</span></div>
+      <div class="type-rows">
+        <div class="type-row">
+          <div class="type-sample-1">Unbounded Bold</div>
+          <div class="type-info">MARCA &amp; HEADLINES<br>Weights 600 / 700 / 800</div>
+        </div>
+        <div class="type-row">
+          <div class="type-sample-2">Plus Jakarta Sans · Leitura humana</div>
+          <div class="type-info">CORPO, UI &amp; LEGENDAS<br>Weights 400 / 500 / 700</div>
+        </div>
+        <div class="type-row">
+          <div class="type-sample-3">IBM PLEX MONO · EP.04 · IA</div>
+          <div class="type-info">TAGS, DADOS &amp; BASTIDORES<br>Weights 400 / 500 / 600</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 3: MVV + Usage Rules -->
+  <div class="row row-3">
+    <div class="box">
+      <div class="box-label"><span>06 · ESSÊNCIA ESTRATÉGICA</span><span>MISSÃO · VISÃO · VALORES</span></div>
+      <div class="mvv-grid">
+        <div class="mvv-card">
+          <div class="mvv-k" style="color:#E8432D;">● MISSÃO</div>
+          <div class="mvv-p">Transformar a realidade brasileira em histórias animadas que divertem, provocam e aproximam — usando IA com direção humana e transparência.</div>
+        </div>
+        <div class="mvv-card">
+          <div class="mvv-k" style="color:#1AE8B8;">● VISÃO</div>
+          <div class="mvv-p">Crescer de um estúdio solo até se tornar a principal marca brasileira de mídia e produção audiovisual nativa em IA — no canal e para empresas.</div>
+        </div>
+        <div class="mvv-card">
+          <div class="mvv-k" style="color:#D4A153;">● VALORES</div>
+          <div class="mvv-p">Raiz brasileira · Lado a lado · Simplicidade grande · Autoria acima da ferramenta · Construir do zero e mostrar o caminho.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-label"><span>07 · USO DA MARCA</span><span>REGRAS DE OURO</span></div>
+      <div class="rules-grid">
+        <div class="rule-card">
+          <div class="rule-title" style="color:#1AE8B8;">✓ SEMPRE FAZER</div>
+          <ul class="rule-list">
+            <li>• Manter o logo simples em no máximo 3 cores (ou 1 cor em marca d'água).</li>
+            <li>• Respeitar 20% de respiro ao redor do arco da Oca.</li>
+            <li>• Usar cada cor de editoria apenas em tags, detalhes e acentos.</li>
+          </ul>
+        </div>
+        <div class="rule-card">
+          <div class="rule-title" style="color:#E8432D;">✕ NUNCA FAZER</div>
+          <ul class="rule-list">
+            <li>• Nunca aplicar degradê neon, 3D brilhante ou sombra pesada no símbolo.</li>
+            <li>• Nunca esticar, inclinar ou tirar o ponto REC do eixo central.</li>
+            <li>• Nunca misturar Barro Brasa e Turquesa IA em blocos grandes lado a lado.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oca Studio — Raiz Brasileira. Futuro em Movimento.</title>
+<meta name="description" content="Oca Studio é uma produtora brasileira de animações e narrativas nativas em IA. Histórias do Brasil real com direção humana — para o público e para marcas.">
+<link rel="icon" href="../logo/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0D0C0B;
+    --bg-2: #121110;
+    --surface: #161513;
+    --surface-2: #1E1C19;
+    --border: #272522;
+    --paper: #F4F0E8;
+    --paper-2: #EAE4D8;
+    --ink: #0D0C0B;
+    --muted: #9E988E;
+    --brasa: #E8432D;
+    --ocre: #D4A153;
+    --turquesa: #1AE8B8;
+    --turquesa-ink: #0D8C72;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--paper);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .mono {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  /* ==================== NAV ==================== */
+  header.nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(13, 12, 11, 0.82);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(244, 240, 232, 0.08);
+  }
+  .nav-inner {
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    text-decoration: none;
+    color: var(--paper);
+  }
+  .brand-word {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.15em;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  .nav-links a {
+    color: #C7C1B6;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--paper); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 24px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.25s var(--ease), background 0.2s, border-color 0.2s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-light { background: var(--paper); color: var(--ink); }
+  .btn-light:hover { background: #FFFFFF; }
+  .btn-brasa { background: var(--brasa); color: var(--paper); }
+  .btn-brasa:hover { background: #F4513B; }
+  .btn-outline { background: transparent; color: var(--paper); border: 1px solid #3B3732; }
+  .btn-outline:hover { border-color: var(--paper); }
+  .btn-dark { background: var(--ink); color: var(--paper); }
+  .btn-dark:hover { background: #22201D; }
+
+  /* ==================== HERO ==================== */
+  .hero {
+    position: relative;
+    padding: 96px 0 0;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(244,240,232,0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(244,240,232,0.025) 1px, transparent 1px);
+    background-size: 72px 72px;
+    pointer-events: none;
+  }
+  .hero-glow-l {
+    position: absolute;
+    width: 780px; height: 780px;
+    left: -260px; top: -180px;
+    background: radial-gradient(circle, rgba(232,67,45,0.16), transparent 68%);
+    pointer-events: none;
+  }
+  .hero-glow-r {
+    position: absolute;
+    width: 720px; height: 720px;
+    right: -220px; bottom: -160px;
+    background: radial-gradient(circle, rgba(26,232,184,0.11), transparent 68%);
+    pointer-events: none;
+  }
+  .hero-arcs {
+    position: absolute;
+    right: -80px;
+    top: 40px;
+    width: 760px;
+    opacity: 0.05;
+    pointer-events: none;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding-bottom: 84px;
+  }
+  .rec-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(244,240,232,0.04);
+    border: 1px solid rgba(244,240,232,0.12);
+    color: #DDD7CC;
+    margin-bottom: 30px;
+  }
+  .rec-dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--brasa);
+    box-shadow: 0 0 14px rgba(232,67,45,0.85);
+    animation: pulse 2.2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.82); }
+  }
+  .hero h1 {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 900;
+    font-size: clamp(42px, 6.2vw, 84px);
+    line-height: 0.96;
+    letter-spacing: -0.025em;
+    max-width: 1060px;
+    margin-bottom: 28px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--brasa);
+  }
+  .hero-sub {
+    font-size: clamp(17px, 1.8vw, 22px);
+    color: #C4BEB3;
+    max-width: 720px;
+    line-height: 1.55;
+    margin-bottom: 40px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+  }
+  /* Series ticker at hero bottom (FlyMedia-inspired studio energy) */
+  .ticker-bar {
+    position: relative;
+    z-index: 2;
+    border-top: 1px solid var(--border);
+    background: rgba(18, 17, 16, 0.72);
+    padding: 18px 0;
+    overflow: hidden;
+  }
+  .ticker-track {
+    display: flex;
+    gap: 44px;
+    white-space: nowrap;
+    width: max-content;
+    animation: scroll 28s linear infinite;
+  }
+  .ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #ABA59A;
+  }
+  .ticker-dot { width: 6px; height: 6px; border-radius: 50%; }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ==================== STATEMENT (MANIFESTO) ==================== */
+  .statement {
+    padding: 104px 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-2);
+  }
+  .vs-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.35fr;
+    gap: 56px;
+    align-items: center;
+    margin-bottom: 64px;
+  }
+  .vs-no {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(22px, 2.5vw, 32px);
+    font-weight: 700;
+    color: #5E5952;
+    text-decoration: line-through;
+    text-decoration-color: var(--brasa);
+    text-decoration-thickness: 3px;
+    line-height: 1.25;
+  }
+  .vs-yes {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(26px, 3vw, 40px);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+  }
+  .vs-yes .c-t { color: var(--turquesa); }
+  .vs-yes .c-b { color: var(--brasa); }
+
+  .time-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .time-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+  }
+  .time-card .mono { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+  .time-card h3 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .time-card p { font-size: 14.5px; color: #B8B2A8; line-height: 1.6; }
+
+  /* ==================== PROJECTS PORTFOLIO ==================== */
+  .projects {
+    padding: 104px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+  }
+  .sec-head h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(30px, 3.6vw, 48px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-top: 10px;
+  }
+  .sec-head p {
+    max-width: 460px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+  .f-btn {
+    background: var(--surface);
+    color: #C7C1B6;
+    border: 1px solid var(--border);
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .f-btn:hover { border-color: #555049; color: var(--paper); }
+  .f-btn.is-active {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--paper);
+    font-weight: 600;
+  }
+  .proj-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .proj-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform 0.3s var(--ease), border-color 0.25s;
+  }
+  .proj-card:hover {
+    transform: translateY(-5px);
+    border-color: #46423C;
+  }
+  .proj-card.is-hidden { display: none; }
+  .proj-poster {
+    height: 200px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .poster-bg-svg {
+    position: absolute;
+    right: -18px;
+    bottom: -24px;
+    width: 170px;
+    opacity: 0.12;
+    pointer-events: none;
+  }
+  .proj-pill {
+    width: fit-content;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 11px;
+    border-radius: 999px;
+    position: relative;
+    z-index: 2;
+  }
+  .poster-hook {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 900;
+    font-size: 24px;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    position: relative;
+    z-index: 2;
+    max-width: 85%;
+  }
+  .proj-body {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+  .proj-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+  }
+  .proj-desc {
+    font-size: 14px;
+    color: #B6B0A6;
+    line-height: 1.55;
+  }
+  .proj-foot {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid #242220;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .proj-more { color: var(--paper); font-weight: 600; }
+
+  /* ==================== ABOUT / ORIGIN STORY ==================== */
+  .origin {
+    padding: 104px 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-2);
+  }
+  .origin-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .origin-visual {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .origin-visual::before {
+    content: "";
+    position: absolute;
+    width: 340px; height: 340px;
+    background: radial-gradient(circle, rgba(232,67,45,0.16), transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .origin-visual svg { position: relative; z-index: 2; }
+  .origin-quote {
+    position: relative;
+    z-index: 2;
+    margin-top: 28px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 16px;
+    line-height: 1.45;
+    max-width: 360px;
+  }
+  .origin-text h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(28px, 3.2vw, 42px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 14px 0 22px;
+  }
+  .origin-text p {
+    font-size: 16px;
+    color: #C4BEB3;
+    line-height: 1.7;
+    margin-bottom: 18px;
+  }
+  .origin-pillars {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 26px;
+  }
+  .o-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--paper);
+    font-weight: 500;
+  }
+
+  /* ==================== B2B LIGHT SECTION ==================== */
+  .b2b {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 108px 0;
+  }
+  .b2b-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .b2b-kicker {
+    color: var(--turquesa-ink);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .b2b h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(32px, 3.6vw, 48px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+  .b2b-lead {
+    font-size: 17px;
+    color: #3E3A34;
+    line-height: 1.65;
+    margin-bottom: 30px;
+  }
+  .b2b-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .b2b-card {
+    background: #FFFFFF;
+    border: 1px solid #DDD6C9;
+    border-radius: 18px;
+    padding: 24px;
+  }
+  .b2b-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .b2b-card h3 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 15.5px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .b2b-card p {
+    font-size: 13.5px;
+    color: #544F47;
+    line-height: 1.55;
+  }
+
+  /* ==================== FOOTER ==================== */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 56px 0 44px;
+  }
+  .foot-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .socials {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .soc-link {
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: #CFC8BC;
+    text-decoration: none;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .soc-link:hover { border-color: var(--paper); color: var(--paper); }
+  .foot-bot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 13px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* ==================== MODALS ==================== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(8, 7, 6, 0.82);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .modal-backdrop[hidden] { display: none; }
+  .modal-box {
+    width: 100%;
+    max-width: 580px;
+    background: var(--surface);
+    border: 1px solid #35312C;
+    border-radius: 22px;
+    padding: 32px;
+    position: relative;
+    color: var(--paper);
+  }
+  .modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #24221F;
+    color: var(--paper);
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+  }
+  .modal-box h3 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 24px;
+    margin: 10px 0 12px;
+  }
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .field label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .field input, .field textarea, .field select {
+    background: var(--bg);
+    border: 1px solid #302D29;
+    border-radius: 12px;
+    padding: 12px 14px;
+    color: var(--paper);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus {
+    border-color: var(--turquesa);
+  }
+  .form-status {
+    margin-top: 12px;
+    font-size: 13.5px;
+    color: var(--turquesa);
+    min-height: 20px;
+  }
+
+  /* ==================== RESPONSIVE ==================== */
+  @media (max-width: 980px) {
+    .container { padding: 0 22px; }
+    .nav-links a:not(.btn) { display: none; }
+    .vs-grid, .time-grid, .proj-grid, .origin-grid, .b2b-grid, .b2b-cards {
+      grid-template-columns: 1fr;
+    }
+    .field-row { grid-template-columns: 1fr; }
+    .hero { padding-top: 56px; }
+    .statement, .projects, .origin, .b2b { padding: 68px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== NAVIGATION ==================== -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#topo" class="brand" aria-label="Oca Studio">
+      <svg width="34" height="27" viewBox="30 84 540 432" fill="none">
+        <path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#F4F0E8"/>
+        <circle cx="300" cy="412" r="38" fill="#E8432D"/>
+      </svg>
+      <span class="brand-word">OCA STUDIO</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#manifesto">Manifesto</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#historia">A Oca</a>
+      <a href="#empresas">Para Empresas</a>
+      <button type="button" class="btn btn-light" onclick="openContact()">Falar com a Oca</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero" id="topo">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-glow-l"></div>
+  <div class="hero-glow-r"></div>
+  <svg class="hero-arcs" viewBox="30 84 540 432" fill="none">
+    <path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" stroke="#F4F0E8" stroke-width="3"/>
+  </svg>
+
+  <div class="container hero-content">
+    <div class="rec-badge mono">
+      <span class="rec-dot"></span>
+      ESTÚDIO BRASILEIRO DE ANIMAÇÃO &amp; IA
+    </div>
+    <h1>RAIZ BRASILEIRA.<br><em>FUTURO</em> EM<br>MOVIMENTO.</h1>
+    <p class="hero-sub">Criamos séries e histórias animadas sobre o Brasil real — humor, reflexões, mistérios e bastidores — combinando direção humana com Inteligência Artificial.</p>
+    <div class="hero-actions">
+      <a href="#projetos" class="btn btn-brasa">Explorar Projetos</a>
+      <a href="#empresas" class="btn btn-outline">Oca Studio para Empresas →</a>
+    </div>
+  </div>
+
+  <div class="ticker-bar" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-item"><span class="ticker-dot" style="background:#E8432D;"></span>SE VIRA, TICO</span>
+      <span class="ticker-item"><span class="ticker-dot" style="background:#E8432D;"></span>DEMITIDO ANTES DO GTA</span>
+      <span class="ticker-item"><span class="ticker-dot" style="background:#F4F0E8;"></span>EM OFF</span>
+      <span class="ticker-item"><span class="ticker-dot" style="background:#D4A153;"></span>MISTÉRIOS DO BRASIL</span>
+      <span class="ticker-item"><span class="ticker-dot" style="background:#1AE8B8;"></span>BASTIDORES &amp; IA</span>
+      <span class="ticker-item"><span class="ticker-dot" style="background:#1AE8B8;"></span>OCA PARA EMPRESAS</span>
+      <span class="ticker-item"><span class="ticker-dot" style="background:#E8432D;"></span>SE VIRA, TICO</span>
+      <span class="ticker-item"><span class="ticker-dot" style="background:#E8432D;"></span>DEMITIDO ANTES DO GTA</span>
+      <span class="ticker-item"><span class="ticker-dot" style="background:#F4F0E8;"></span>EM OFF</span>
+      <span class="ticker-item"><span class="ticker-dot" style="background:#D4A153;"></span>MISTÉRIOS DO BRASIL</span>
+      <span class="ticker-item"><span class="ticker-dot" style="background:#1AE8B8;"></span>BASTIDORES &amp; IA</span>
+      <span class="ticker-item"><span class="ticker-dot" style="background:#1AE8B8;"></span>OCA PARA EMPRESAS</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== MANIFESTO / CONTRASTE ==================== -->
+<section class="statement" id="manifesto">
+  <div class="container">
+    <div class="vs-grid">
+      <div class="vs-no">A IA faz os vídeos sozinha.</div>
+      <div class="vs-yes">Nós escrevemos, dirigimos e damos alma brasileira. <span class="c-t">A IA é o motor</span> que leva a história <span class="c-b">mais longe.</span></div>
+    </div>
+
+    <div class="time-grid">
+      <div class="time-card">
+        <span class="mono" style="color:#D4A153;"><span style="width:8px;height:8px;border-radius:50%;background:#D4A153;display:inline-block;"></span>PASSADO · MEMÓRIA</span>
+        <h3>O calor da roda de histórias</h3>
+        <p>Na cultura brasileira, a oca é casa coletiva. Resgatamos esse lugar familiar e nostálgico onde uma boa história conversa com crianças, jovens e adultos.</p>
+      </div>
+      <div class="time-card">
+        <span class="mono" style="color:#E8432D;"><span style="width:8px;height:8px;border-radius:50%;background:#E8432D;display:inline-block;"></span>PRESENTE · LADO A LADO</span>
+        <h3>O Brasil real, sem filtro de plástico</h3>
+        <p>Falamos de trabalho, perrengue, escolhas e curiosidades que todo brasileiro reconhece — caminhando junto com quem está correndo atrás todos os dias.</p>
+      </div>
+      <div class="time-card">
+        <span class="mono" style="color:#1AE8B8;"><span style="width:8px;height:8px;border-radius:50%;background:#1AE8B8;display:inline-block;"></span>FUTURO · NOVA ERA</span>
+        <h3>Produção audiovisual nativa em IA</h3>
+        <p>Unimos criatividade independente e ferramentas de ponta para produzir em escala de estúdio — hoje no nosso canal, amanhã junto com marcas e empresas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PROJETOS & SÉRIES ==================== -->
+<section class="projects" id="projetos">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <span class="mono" style="color:#E8432D;">● UNIVERSO OCA STUDIO</span>
+        <h2>Projetos &amp; Séries</h2>
+      </div>
+      <p>Histórias originais criadas dentro da mesma casa — do humor cotidiano às reflexões, mistérios brasileiros e bastidores de IA.</p>
+    </div>
+
+    <div class="filter-bar" role="tablist" aria-label="Filtrar projetos">
+      <button class="f-btn is-active" data-filter="all">Todos</button>
+      <button class="f-btn" data-filter="cotidiano">Cotidiano &amp; Humor</button>
+      <button class="f-btn" data-filter="reflexoes">Reflexões</button>
+      <button class="f-btn" data-filter="misterios">Mistérios BR</button>
+      <button class="f-btn" data-filter="ia">Bastidores &amp; IA</button>
+    </div>
+
+    <div class="proj-grid">
+      <article class="proj-card" data-cat="cotidiano" onclick="openProject('tico')">
+        <div class="proj-poster" style="background:radial-gradient(circle at 85% 20%, rgba(232,67,45,0.42), #1A110F 72%);">
+          <svg class="poster-bg-svg" viewBox="30 84 540 432" fill="none"><path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#F4F0E8"/></svg>
+          <span class="proj-pill" style="background:rgba(232,67,45,0.22);color:#FF8B7A;border:1px solid rgba(232,67,45,0.45);">● COTIDIANO &amp; HUMOR</span>
+          <div class="poster-hook">SE VIRA,<br>TICO</div>
+        </div>
+        <div class="proj-body">
+          <h3 class="proj-title">Se Vira, Tico</h3>
+          <p class="proj-desc">Comédia romântica animada em 2D sobre trabalho, relacionamentos e os perrengues que todo brasileiro já viveu.</p>
+          <div class="proj-foot"><span>TEMPORADA 1 · 6 EPISÓDIOS</span><span class="proj-more">Ver mais →</span></div>
+        </div>
+      </article>
+
+      <article class="proj-card" data-cat="cotidiano" onclick="openProject('gta')">
+        <div class="proj-poster" style="background:radial-gradient(circle at 80% 25%, rgba(232,67,45,0.5), #1F120E 70%);">
+          <svg class="poster-bg-svg" viewBox="30 84 540 432" fill="none"><path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#F4F0E8"/></svg>
+          <span class="proj-pill" style="background:rgba(232,67,45,0.22);color:#FF8B7A;border:1px solid rgba(232,67,45,0.45);">● COTIDIANO &amp; HUMOR</span>
+          <div class="poster-hook">R$ 13,20<br>ATÉ O GTA 6</div>
+        </div>
+        <div class="proj-body">
+          <h3 class="proj-title">Demitido Antes do GTA</h3>
+          <p class="proj-desc">Saga interativa em visual HQ + 3D acompanhando um brasileiro tentando sobreviver financeiramente até o lançamento do jogo mais esperado da década.</p>
+          <div class="proj-foot"><span>EM EXIBIÇÃO · SÉRIE ORIGINAL</span><span class="proj-more">Ver mais →</span></div>
+        </div>
+      </article>
+
+      <article class="proj-card" data-cat="reflexoes" onclick="openProject('emoff')">
+        <div class="proj-poster" style="background:linear-gradient(145deg, #272521 0%, #11100E 80%);">
+          <svg class="poster-bg-svg" viewBox="30 84 540 432" fill="none"><path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#F4F0E8"/></svg>
+          <span class="proj-pill" style="background:rgba(244,240,232,0.14);color:#F4F0E8;border:1px solid rgba(244,240,232,0.3);">● REFLEXÕES</span>
+          <div class="poster-hook">EM OFF</div>
+        </div>
+        <div class="proj-body">
+          <h3 class="proj-title">Em Off</h3>
+          <p class="proj-desc">Ensaios animados diretos sobre vida adulta, pressa, escolhas e cultura moderna — sem rosto, sem pose e com olhar afiado.</p>
+          <div class="proj-foot"><span>NOVA SÉRIE · EM BREVE</span><span class="proj-more">Ver mais →</span></div>
+        </div>
+      </article>
+
+      <article class="proj-card" data-cat="misterios" onclick="openProject('misterios')">
+        <div class="proj-poster" style="background:radial-gradient(circle at 80% 25%, rgba(212,161,83,0.42), #17130C 72%);">
+          <svg class="poster-bg-svg" viewBox="30 84 540 432" fill="none"><path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#F4F0E8"/></svg>
+          <span class="proj-pill" style="background:rgba(212,161,83,0.2);color:#EBC37E;border:1px solid rgba(212,161,83,0.42);">● MISTÉRIOS BR</span>
+          <div class="poster-hook">IMAGINE O<br>BRASIL NO ESCURO</div>
+        </div>
+        <div class="proj-body">
+          <h3 class="proj-title">Mistérios do Brasil</h3>
+          <p class="proj-desc">Histórias e fatos brasileiros inacreditáveis desmontados peça por peça em animação — do Apagão de 2001 ao Plano Collor e ET de Varginha.</p>
+          <div class="proj-foot"><span>SÉRIE INVESTIGATIVA</span><span class="proj-more">Ver mais →</span></div>
+        </div>
+      </article>
+
+      <article class="proj-card" data-cat="misterios" onclick="openProject('filmes')">
+        <div class="proj-poster" style="background:radial-gradient(circle at 80% 25%, rgba(212,161,83,0.28), #161411 72%);">
+          <svg class="poster-bg-svg" viewBox="30 84 540 432" fill="none"><path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#F4F0E8"/></svg>
+          <span class="proj-pill" style="background:rgba(212,161,83,0.2);color:#EBC37E;border:1px solid rgba(212,161,83,0.42);">● CULTURA &amp; HISTÓRIAS</span>
+          <div class="poster-hook">VALE A PENA<br>ASSISTIR?</div>
+        </div>
+        <div class="proj-body">
+          <h3 class="proj-title">Filmes &amp; Novas Histórias</h3>
+          <p class="proj-desc">Quadros especiais explorando grandes ideias do cinema e narrativas curtas cheias de reviravolta.</p>
+          <div class="proj-foot"><span>ESPECIAIS DO CANAL</span><span class="proj-more">Ver mais →</span></div>
+        </div>
+      </article>
+
+      <article class="proj-card" data-cat="ia" onclick="openProject('bastidores')">
+        <div class="proj-poster" style="background:radial-gradient(circle at 80% 25%, rgba(26,232,184,0.34), #0C1714 72%);">
+          <svg class="poster-bg-svg" viewBox="30 84 540 432" fill="none"><path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#F4F0E8"/></svg>
+          <span class="proj-pill" style="background:rgba(26,232,184,0.16);color:#1AE8B8;border:1px solid rgba(26,232,184,0.38);">● BASTIDORES &amp; IA</span>
+          <div class="poster-hook">1 PESSOA.<br>1 ESTÚDIO.</div>
+        </div>
+        <div class="proj-body">
+          <h3 class="proj-title">Por Dentro da Oca</h3>
+          <p class="proj-desc">Mostramos na prática como construímos roteiro, personagens, vozes e animação do zero usando Inteligência Artificial.</p>
+          <div class="proj-foot"><span>BASTIDORES REAIS</span><span class="proj-more">Ver mais →</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== A HISTÓRIA / QUEM SOMOS ==================== -->
+<section class="origin" id="historia">
+  <div class="container origin-grid">
+    <div class="origin-visual">
+      <svg width="210" height="168" viewBox="30 84 540 432" fill="none">
+        <path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#F4F0E8"/>
+        <circle cx="300" cy="412" r="38" fill="#E8432D"/>
+      </svg>
+      <p class="origin-quote">Grande, simples e feita para falar com todo mundo — da criança ao empreendedor.</p>
+    </div>
+
+    <div class="origin-text">
+      <span class="mono" style="color:#D4A153;">● SOBRE O OCA STUDIO</span>
+      <h2>Construído do zero. Feito para ir longe.</h2>
+      <p>O <b>Oca Studio</b> nasceu da vontade de construir algo grande começando sozinho — sem esperar permissão de grandes estúdios e sem abrir mão da qualidade.</p>
+      <p>Acreditamos que a nova geração do audiovisual brasileiro vai unir memória afetiva, humor afiado e tecnologia de Inteligência Artificial. Não queremos falar de cima para baixo: queremos crescer <b>lado a lado</b> com quem assiste, cria e sonha grande.</p>
+      <div class="origin-pillars">
+        <span class="o-chip">100% Brasileiro</span>
+        <span class="o-chip">Direção Humana + IA</span>
+        <span class="o-chip">Histórias Originais</span>
+        <span class="o-chip">Espírito Independente</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PARA EMPRESAS (B2B · LIGHT) ==================== -->
+<section class="b2b" id="empresas">
+  <div class="container b2b-grid">
+    <div>
+      <span class="mono b2b-kicker">● OCA STUDIO PARA EMPRESAS</span>
+      <h2>Levamos o nosso motor de IA para a sua marca.</h2>
+      <p class="b2b-lead">Não vendemos teoria sobre Inteligência Artificial: nós produzimos, testamos e publicamos animações todos os dias. Ajudamos empresas e marcas a criarem conteúdo audiovisual, personagens próprios e fluxos de produção com IA — com direção criativa brasileira de verdade.</p>
+      <button type="button" class="btn btn-dark" onclick="openContact('b2b')">Conversar sobre um projeto →</button>
+    </div>
+
+    <div class="b2b-cards">
+      <div class="b2b-card">
+        <span class="b2b-num" style="color:#E8432D;">01 · PRODUÇÃO</span>
+        <h3>Vídeos &amp; Animações</h3>
+        <p>Campanhas, séries curtas e vídeos explicativos com linguagem brasileira, ritmo forte e agilidade de estúdio nativo em IA.</p>
+      </div>
+      <div class="b2b-card">
+        <span class="b2b-num" style="color:#B07D2B;">02 · IDENTIDADE</span>
+        <h3>Personagens de Marca</h3>
+        <p>Criação de mascotes e personagens recorrentes com consistência visual, voz e storytelling para redes sociais e YouTube.</p>
+      </div>
+      <div class="b2b-card">
+        <span class="b2b-num" style="color:#0D8C72;">03 · ESCALA</span>
+        <h3>Pipelines &amp; Workflows IA</h3>
+        <p>Ajudamos times de marketing e criação a estruturarem processos reais com IA para produzir mais sem perder a alma da marca.</p>
+      </div>
+      <div class="b2b-card">
+        <span class="b2b-num" style="color:#0D0C0B;">04 · AUTORIA</span>
+        <h3>Direção Criativa</h3>
+        <p>Roteiro, retenção, som e acabamento editorial. A tecnologia acelera o caminho; quem garante o resultado é o olhar humano.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="container">
+    <div class="foot-top">
+      <a href="#topo" class="brand">
+        <svg width="30" height="24" viewBox="30 84 540 432" fill="none">
+          <path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#F4F0E8"/>
+          <circle cx="300" cy="412" r="38" fill="#E8432D"/>
+        </svg>
+        <span class="brand-word">OCA STUDIO</span>
+      </a>
+      <div class="socials">
+        <a class="soc-link" href="#projetos">YouTube</a>
+        <a class="soc-link" href="#projetos">Instagram</a>
+        <a class="soc-link" href="#projetos">TikTok</a>
+        <button type="button" class="soc-link" style="background:none;cursor:pointer;" onclick="openContact()">Contato</button>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span class="mono">RAIZ BRASILEIRA · FUTURO EM MOVIMENTO</span>
+      <span>© 2026 Oca Studio · Brasil</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== MODAL DE PROJETO ==================== -->
+<div class="modal-backdrop" id="proj-modal" hidden onclick="if(event.target===this) closeModals()">
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <button class="modal-close" onclick="closeModals()" aria-label="Fechar">×</button>
+    <span class="mono" id="pm-cat" style="color:#E8432D;"></span>
+    <h3 id="pm-title"></h3>
+    <p id="pm-desc" style="font-size:15px;color:#CFC8BC;line-height:1.65;margin-bottom:18px;"></p>
+    <div id="pm-meta" class="mono" style="color:#9E988E;padding:14px 0;border-top:1px solid #2A2724;border-bottom:1px solid #2A2724;margin-bottom:22px;"></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <button type="button" class="btn btn-brasa" onclick="closeModals(); openContact('parceria')">Quero apoiar ou patrocinar</button>
+      <button type="button" class="btn btn-outline" onclick="closeModals()">Voltar aos projetos</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL DE CONTATO (B2B / PARCERIAS) ==================== -->
+<div class="modal-backdrop" id="contact-modal" hidden onclick="if(event.target===this) closeModals()">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="cm-title">
+    <button class="modal-close" onclick="closeModals()" aria-label="Fechar">×</button>
+    <span class="mono" style="color:#1AE8B8;">● CONTATO · PARCERIAS &amp; EMPRESAS</span>
+    <h3 id="cm-title">Vamos construir algo juntos.</h3>
+    <p style="font-size:14px;color:#A8A298;margin-bottom:20px;">Conte rapidamente sobre sua marca, ideia ou desafio de produção com IA.</p>
+    <form id="contact-form" onsubmit="handleSubmit(event)">
+      <div class="field-row">
+        <div class="field">
+          <label for="f-name">Seu nome</label>
+          <input id="f-name" required placeholder="Ex: Maria Silva">
+        </div>
+        <div class="field">
+          <label for="f-company">Empresa ou projeto</label>
+          <input id="f-company" placeholder="Ex: Nome da marca">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="f-email">E-mail</label>
+          <input id="f-email" type="email" required placeholder="voce@empresa.com.br">
+        </div>
+        <div class="field">
+          <label for="f-topic">Assunto</label>
+          <select id="f-topic">
+            <option value="b2b">Conteúdo / Animação com IA para empresa</option>
+            <option value="workflow">Workflow / Consultoria de IA</option>
+            <option value="parceria">Patrocínio / Parceria no canal</option>
+            <option value="outro">Outro assunto</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-msg">O que você tem em mente?</label>
+        <textarea id="f-msg" rows="3" required placeholder="Conte um pouco da ideia, prazo ou objetivo..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-brasa" style="width:100%;">Enviar mensagem</button>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Project filter
+  const filterBtns = document.querySelectorAll('.f-btn');
+  const cards = document.querySelectorAll('.proj-card');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      const f = btn.dataset.filter;
+      cards.forEach(c => {
+        c.classList.toggle('is-hidden', f !== 'all' && c.dataset.cat !== f);
+      });
+    });
+  });
+
+  // Project details modal
+  const PROJECTS = {
+    tico: {
+      cat: '● COTIDIANO & HUMOR',
+      color: '#E8432D',
+      title: 'Se Vira, Tico',
+      desc: 'Nossa primeira série original: uma comédia romântica animada em 2D que retrata o cotidiano brasileiro com humor, afeto e situações que todo mundo já passou no trabalho e na vida pessoal.',
+      meta: 'FORMATO: ANIMAÇÃO 2D · STATUS: TEMPORADA 1 COMPLETA (6 EPISÓDIOS)'
+    },
+    gta: {
+      cat: '● COTIDIANO & HUMOR',
+      color: '#E8432D',
+      title: 'Demitido Antes do GTA',
+      desc: 'Com R$ 13,20 no bolso e a meta impossível de sobreviver até o lançamento do GTA 6, cada episódio mistura estética de HQ brasileira, 3D e decisões interativas com o público.',
+      meta: 'FORMATO: HQ + 3D VERTICAL · STATUS: SÉRIE ORIGINAL EM EXIBIÇÃO'
+    },
+    emoff: {
+      cat: '● REFLEXÕES & ENSAIOS',
+      color: '#F4F0E8',
+      title: 'Em Off',
+      desc: 'Tese, mapa e absurdo, sem rosto. Ensaios animados que provocam conversas honestas sobre pressa, trabalho, expectativas e os dilemas da vida adulta hoje.',
+      meta: 'FORMATO: ENSAIO ANIMADO · STATUS: NOVA SÉRIE EM BREVE'
+    },
+    misterios: {
+      cat: '● MISTÉRIOS DO BRASIL',
+      color: '#D4A153',
+      title: 'Mistérios do Brasil',
+      desc: 'Fatos reais e histórias inacreditáveis do Brasil contados com o gancho “Imagine...” — desmontando cada detalhe de casos como o Apagão de 2001, Plano Collor e ET de Varginha.',
+      meta: 'FORMATO: ANIMAÇÃO INVESTIGATIVA · STATUS: EM DESENVOLVIMENTO'
+    },
+    filmes: {
+      cat: '● CULTURA & HISTÓRIAS',
+      color: '#D4A153',
+      title: 'Filmes & Novas Histórias',
+      desc: 'Especiais animados explorando ideias marcantes do cinema (“Vale a pena?”) e novas narrativas curtas cheias de impacto e reviravolta.',
+      meta: 'FORMATO: ESPECIAIS DO CANAL · STATUS: NOVOS QUADROS'
+    },
+    bastidores: {
+      cat: '● BASTIDORES & IA',
+      color: '#1AE8B8',
+      title: 'Por Dentro da Oca',
+      desc: 'Abrimos a caixa-preta do estúdio para mostrar como construímos roteiros, personagens, vozes e animações completas utilizando Inteligência Artificial com direção humana.',
+      meta: 'FORMATO: BASTIDORES & MAKING OF · STATUS: SÉRIE CONTÍNUA'
+    }
+  };
+
+  function openProject(key) {
+    const p = PROJECTS[key];
+    if (!p) return;
+    document.getElementById('pm-cat').textContent = p.cat;
+    document.getElementById('pm-cat').style.color = p.color;
+    document.getElementById('pm-title').textContent = p.title;
+    document.getElementById('pm-desc').textContent = p.desc;
+    document.getElementById('pm-meta').textContent = p.meta;
+    document.getElementById('proj-modal').hidden = false;
+  }
+
+  function openContact(topic) {
+    if (topic) document.getElementById('f-topic').value = topic;
+    document.getElementById('form-status').textContent = '';
+    document.getElementById('contact-modal').hidden = false;
+  }
+
+  function closeModals() {
+    document.getElementById('proj-modal').hidden = true;
+    document.getElementById('contact-modal').hidden = true;
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModals(); });
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const status = document.getElementById('form-status');
+    status.textContent = 'Mensagem registrada nesta prévia! Ao publicar o site, basta conectar o endpoint do formulário (ex: Formspree / Resend / e-mail oficial).';
+    e.target.reset();
+  }
+</script>
+</body>
+</html>

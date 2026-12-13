@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Oca Studio — A Nova Era do Audiovisual Brasileiro com IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0D0C0B;
+    --surface: #151412;
+    --surface-2: #1E1C19;
+    --border: #272522;
+    --paper: #F4F0E8;
+    --paper-2: #EAE4D8;
+    --ink: #0D0C0B;
+    --muted: #9E988E;
+    --brasa: #E8432D;
+    --ocre: #D4A153;
+    --turquesa: #1AE8B8;
+    --turquesa-dark: #0D8C72;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--paper);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .container {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(13, 12, 11, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: var(--paper);
+  }
+  .nav-brand span {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: 0.14em;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  .nav-links a {
+    color: #C7C1B6;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .nav-cta {
+    background: var(--paper);
+    color: var(--ink) !important;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-weight: 700 !important;
+  }
+
+  /* HERO (FlyMedia inspired energy, Oca Studio soul) */
+  .hero {
+    padding: 84px 0 76px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-glow-l {
+    position: absolute;
+    width: 680px; height: 680px;
+    left: -200px; top: -120px;
+    background: radial-gradient(circle, rgba(232,67,45,0.14), transparent 68%);
+    pointer-events: none;
+  }
+  .hero-glow-r {
+    position: absolute;
+    width: 640px; height: 640px;
+    right: -180px; bottom: -180px;
+    background: radial-gradient(circle, rgba(26,232,184,0.10), transparent 68%);
+    pointer-events: none;
+  }
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--paper);
+    background: rgba(244,240,232,0.05);
+    border: 1px solid var(--border);
+    padding: 8px 16px;
+    border-radius: 999px;
+    margin-bottom: 28px;
+  }
+  .rec-dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--brasa);
+    box-shadow: 0 0 12px rgba(232,67,45,0.8);
+  }
+  .hero h1 {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 900;
+    font-size: 68px;
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    max-width: 1080px;
+    margin-bottom: 26px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--brasa);
+  }
+  .hero-sub {
+    font-size: 20px;
+    color: #BEB8AD;
+    max-width: 760px;
+    margin-bottom: 36px;
+    line-height: 1.55;
+  }
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 52px;
+  }
+  .btn-primary {
+    background: var(--brasa);
+    color: var(--paper);
+    padding: 15px 28px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+  }
+  .btn-outline {
+    border: 1px solid #3A3732;
+    color: var(--paper);
+    padding: 15px 28px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+  }
+  .hero-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+  .strip-item {
+    background: rgba(21,20,18,0.8);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .strip-item .mono { margin-bottom: 8px; display: block; }
+  .strip-item p { font-size: 14px; color: #C5BFB4; }
+
+  /* CONTRAST STATEMENT (FlyMedia inspired) */
+  .statement {
+    padding: 64px 0;
+    border-bottom: 1px solid var(--border);
+    background: #11100E;
+  }
+  .statement-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.3fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .strike-line {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #5C5750;
+    text-decoration: line-through;
+    text-decoration-color: var(--brasa);
+    text-decoration-thickness: 3px;
+    line-height: 1.25;
+  }
+  .truth-line {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.22;
+  }
+  .truth-line .hl-b { color: var(--brasa); }
+  .truth-line .hl-t { color: var(--turquesa); }
+
+  /* PROJECTS PORTFOLIO */
+  .projects {
+    padding: 76px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 36px;
+  }
+  .sec-head h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    margin-top: 10px;
+  }
+  .sec-head p {
+    max-width: 460px;
+    color: var(--muted);
+    font-size: 14.5px;
+    text-align: right;
+  }
+  .proj-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .proj-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .proj-art {
+    height: 150px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+  .proj-badge {
+    width: fit-content;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+  .proj-status {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(244,240,232,0.75);
+  }
+  .proj-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+  .proj-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+  }
+  .proj-desc {
+    font-size: 13.5px;
+    color: #B6B0A6;
+    line-height: 1.5;
+  }
+  .proj-meta {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid #242220;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* LIGHT SECTION: B2B + MVV (FlyMedia dark-to-light shift!) */
+  .light-band {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 76px 0;
+  }
+  .b2b-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .b2b-kicker {
+    color: var(--turquesa-dark);
+    margin-bottom: 12px;
+    display: block;
+    font-weight: 600;
+  }
+  .b2b-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.08;
+    margin-bottom: 18px;
+  }
+  .b2b-text {
+    font-size: 16px;
+    color: #3E3A34;
+    margin-bottom: 26px;
+    line-height: 1.6;
+  }
+  .b2b-btn {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 14px 26px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+  }
+  .b2b-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .b2b-card {
+    background: #FFFFFF;
+    border: 1px solid #DDD6C9;
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .b2b-card h4 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  .b2b-card p {
+    font-size: 13px;
+    color: #544F47;
+    line-height: 1.45;
+  }
+  footer {
+    background: var(--bg);
+    padding: 36px 0;
+    border-top: 1px solid var(--border);
+  }
+  .foot-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a class="nav-brand" href="#">
+        <svg width="36" height="29" viewBox="30 84 540 432" fill="none"><path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#F4F0E8"/><circle cx="300" cy="412" r="38" fill="#E8432D"/></svg>
+        <span>OCA STUDIO</span>
+      </a>
+      <div class="nav-links">
+        <a href="#manifesto">Quem Somos</a>
+        <a href="#projetos">Projetos &amp; Séries</a>
+        <a href="#identidade">Identidade &amp; Marca</a>
+        <a href="#empresas">Para Empresas</a>
+        <a class="nav-cta" href="#empresas">Falar com o Estúdio</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-glow-l"></div>
+    <div class="hero-glow-r"></div>
+    <div class="container">
+      <div class="hero-kicker mono"><span class="rec-dot"></span>BRASIL · ANIMAÇÃO · PRODUÇÃO NATIVA EM IA</div>
+      <h1>RAIZ BRASILEIRA.<br><em>FUTURO</em> EM MOVIMENTO.</h1>
+      <p class="hero-sub">Uma produtora criativa construída do zero para contar histórias do Brasil real — unindo humor, reflexão, mistério e tecnologia de IA com direção humana.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#projetos">Explorar Projetos</a>
+        <a class="btn-outline" href="#empresas">Oca Studio para Empresas →</a>
+      </div>
+      <div class="hero-strip">
+        <div class="strip-item">
+          <span class="mono" style="color:#D4A153;">● PASSADO · MEMÓRIA</span>
+          <p>O calor da oca, a nostalgia brasileira e a simplicidade de uma boa história que fala com crianças, jovens e adultos.</p>
+        </div>
+        <div class="strip-item">
+          <span class="mono" style="color:#E8432D;">● PRESENTE · LADO A LADO</span>
+          <p>Nascida do zero por um criador independente, caminhando junto com quem corre atrás todos os dias no Brasil real.</p>
+        </div>
+        <div class="strip-item">
+          <span class="mono" style="color:#1AE8B8;">● FUTURO · STARTUP &amp; IA</span>
+          <p>Motor próprio de produção audiovisual com IA: hoje no canal, amanhã ajudando empresas a produzir nessa nova era.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="statement" id="manifesto">
+    <div class="container">
+      <div class="statement-grid" style="margin-bottom:44px;">
+        <div class="strike-line">A IA faz os vídeos sozinha.</div>
+        <div class="truth-line">Nós escrevemos, dirigimos e damos alma brasileira. <span class="hl-t">A IA é o motor</span> que leva a história <span class="hl-b">mais longe.</span></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-top:36px;border-top:1px solid var(--border);">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;">
+          <span class="mono" style="color:var(--brasa);display:block;margin-bottom:8px;">● MISSÃO</span>
+          <p style="font-size:14.5px;color:#CFC8BC;line-height:1.55;">Transformar a realidade brasileira em histórias animadas que divertem, provocam e aproximam pessoas de todas as idades — usando IA com direção humana e transparência.</p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;">
+          <span class="mono" style="color:var(--turquesa);display:block;margin-bottom:8px;">● VISÃO</span>
+          <p style="font-size:14.5px;color:#CFC8BC;line-height:1.55;">Crescer de um estúdio solo construído do zero até se tornar a principal marca brasileira de mídia e produção audiovisual nativa em IA — no entretenimento e para empresas.</p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;">
+          <span class="mono" style="color:var(--ocre);display:block;margin-bottom:8px;">● VALORES</span>
+          <p style="font-size:14.5px;color:#CFC8BC;line-height:1.55;">Raiz brasileira · Lado a lado · Simplicidade grande · Autoria acima da ferramenta · Construir do zero e mostrar o caminho.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects" id="projetos">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="mono" style="color:#E8432D;">● UNIVERSO OCA STUDIO</span>
+          <h2>Projetos &amp; Séries</h2>
+        </div>
+        <p>Todas as frentes nascem sob a mesma casa — um laboratório vivo de formatos animados sobre a realidade brasileira.</p>
+      </div>
+
+      <div class="proj-grid">
+        <article class="proj-card">
+          <div class="proj-art" style="background:linear-gradient(135deg, #2B120E 0%, #151412 100%);">
+            <span class="proj-badge" style="background:rgba(232,67,45,0.2); color:#FF7966; border:1px solid rgba(232,67,45,0.4);">● COTIDIANO &amp; HUMOR</span>
+            <span class="proj-status">T1 CONCLUÍDA · 6 EPISÓDIOS</span>
+          </div>
+          <div class="proj-body">
+            <h3 class="proj-title">Se Vira, Tico</h3>
+            <p class="proj-desc">Comédia romântica animada em 2D sobre trabalho, relacionamentos e os perrengues reconhecíveis do brasileiro.</p>
+            <div class="proj-meta"><span>ANIMAÇÃO 2D</span><span>ENTREGUE</span></div>
+          </div>
+        </article>
+
+        <article class="proj-card">
+          <div class="proj-art" style="background:linear-gradient(135deg, #35150F 0%, #171412 100%);">
+            <span class="proj-badge" style="background:rgba(232,67,45,0.2); color:#FF7966; border:1px solid rgba(232,67,45,0.4);">● COTIDIANO &amp; HUMOR</span>
+            <span class="proj-status">SPIN-OFF · DIAS 01–04 ENTREGUES</span>
+          </div>
+          <div class="proj-body">
+            <h3 class="proj-title">Demitido Antes do GTA</h3>
+            <p class="proj-desc">Saga interativa em visual HQ + 3D acompanhando a sobrevivência financeira com R$ 13,20 no bolso até o lançamento do GTA 6.</p>
+            <div class="proj-meta"><span>HQ + 3D · VERTICAL</span><span>EM PRODUÇÃO</span></div>
+          </div>
+        </article>
+
+        <article class="proj-card">
+          <div class="proj-art" style="background:linear-gradient(135deg, #24221F 0%, #131211 100%);">
+            <span class="proj-badge" style="background:rgba(244,240,232,0.14); color:#F4F0E8; border:1px solid rgba(244,240,232,0.3);">● REFLEXÕES &amp; ENSAIOS</span>
+            <span class="proj-status">ROTEIROS EM DESENVOLVIMENTO</span>
+          </div>
+          <div class="proj-body">
+            <h3 class="proj-title">Em Off</h3>
+            <p class="proj-desc">Ensaios animados diretos ("tese, mapa e absurdo, sem rosto") sobre vida adulta, pressa, escolhas e cultura contemporânea.</p>
+            <div class="proj-meta"><span>ENSAIO ANIMADO</span><span>PRÉ-PRODUÇÃO</span></div>
+          </div>
+        </article>
+
+        <article class="proj-card">
+          <div class="proj-art" style="background:linear-gradient(135deg, #2D2212 0%, #151412 100%);">
+            <span class="proj-badge" style="background:rgba(212,161,83,0.18); color:#E6BA71; border:1px solid rgba(212,161,83,0.4);">● MISTÉRIOS &amp; HISTÓRIAS</span>
+            <span class="proj-status">FORMATO EXPLICATIVO · V4</span>
+          </div>
+          <div class="proj-body">
+            <h3 class="proj-title">Mistérios do Brasil</h3>
+            <p class="proj-desc">Fatos brasileiros inacreditáveis investigados em animação — do Apagão de 2001 ao Plano Collor e ET de Varginha.</p>
+            <div class="proj-meta"><span>INVESTIGATIVO</span><span>LABORATÓRIO</span></div>
+          </div>
+        </article>
+
+        <article class="proj-card">
+          <div class="proj-art" style="background:linear-gradient(135deg, #262018 0%, #151412 100%);">
+            <span class="proj-badge" style="background:rgba(212,161,83,0.18); color:#E6BA71; border:1px solid rgba(212,161,83,0.4);">● LABORATÓRIO CRIATIVO</span>
+            <span class="proj-status">FORMATOS EM TESTE</span>
+          </div>
+          <div class="proj-body">
+            <h3 class="proj-title">Filmes &amp; Novas Histórias</h3>
+            <p class="proj-desc">Frente experimental de novos quadros animados — análises de cinema ("Vale a pena?") e narrativas curtas de impacto.</p>
+            <div class="proj-meta"><span>EXPERIMENTAL</span><span>EXPLORAÇÃO</span></div>
+          </div>
+        </article>
+
+        <article class="proj-card">
+          <div class="proj-art" style="background:linear-gradient(135deg, #0D2B24 0%, #151412 100%);">
+            <span class="proj-badge" style="background:rgba(26,232,184,0.16); color:#1AE8B8; border:1px solid rgba(26,232,184,0.38);">● BASTIDORES &amp; IA</span>
+            <span class="proj-status">MOTOR PRÓPRIO EM EVOLUÇÃO</span>
+          </div>
+          <div class="proj-body">
+            <h3 class="proj-title">Motor Oca &amp; Bastidores</h3>
+            <p class="proj-desc">Transparência total sobre como um criador solo constrói roteiro, animação, voz e render em escala usando IA de ponta.</p>
+            <div class="proj-meta"><span>OPEN PROCESS · IA</span><span>CONTÍNUO</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects" id="identidade">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <span class="mono" style="color:var(--turquesa);">● BRAND SYSTEM · PALETA “RAIZ &amp; FUTURO”</span>
+          <h2>Identidade &amp; Uso da Marca</h2>
+        </div>
+        <p>Clique em qualquer cor abaixo para copiar o código HEX. Tipografia 100% gratuita no Google Fonts: Unbounded, Plus Jakarta Sans e IBM Plex Mono.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:28px;">
+        <button onclick="copyHex('#0D0C0B', this)" style="cursor:pointer;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;color:var(--paper);">
+          <div style="height:84px;border-radius:10px;background:#0D0C0B;border:1px solid #2E2B28;margin-bottom:10px;"></div>
+          <b style="display:block;font-size:14px;">Carvão Quente</b>
+          <span class="mono" style="color:var(--muted);font-size:11px;">#0D0C0B · 60%</span>
+        </button>
+        <button onclick="copyHex('#F4F0E8', this)" style="cursor:pointer;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;color:var(--paper);">
+          <div style="height:84px;border-radius:10px;background:#F4F0E8;margin-bottom:10px;"></div>
+          <b style="display:block;font-size:14px;">Linho Brasil</b>
+          <span class="mono" style="color:var(--muted);font-size:11px;">#F4F0E8 · 25%</span>
+        </button>
+        <button onclick="copyHex('#E8432D', this)" style="cursor:pointer;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;color:var(--paper);">
+          <div style="height:84px;border-radius:10px;background:#E8432D;margin-bottom:10px;"></div>
+          <b style="display:block;font-size:14px;">Barro Brasa</b>
+          <span class="mono" style="color:var(--muted);font-size:11px;">#E8432D · REC</span>
+        </button>
+        <button onclick="copyHex('#D4A153', this)" style="cursor:pointer;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;color:var(--paper);">
+          <div style="height:84px;border-radius:10px;background:#D4A153;margin-bottom:10px;"></div>
+          <b style="display:block;font-size:14px;">Ocre Sol</b>
+          <span class="mono" style="color:var(--muted);font-size:11px;">#D4A153 · PASSADO</span>
+        </button>
+        <button onclick="copyHex('#1AE8B8', this)" style="cursor:pointer;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;color:var(--paper);">
+          <div style="height:84px;border-radius:10px;background:#1AE8B8;margin-bottom:10px;"></div>
+          <b style="display:block;font-size:14px;">Turquesa IA</b>
+          <span class="mono" style="color:var(--muted);font-size:11px;">#1AE8B8 · FUTURO</span>
+        </button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;">
+          <span class="mono" style="color:var(--turquesa);display:block;margin-bottom:10px;">✓ SEMPRE FAZER</span>
+          <p style="font-size:14px;color:#CFC8BC;line-height:1.65;">• Manter o símbolo Oca REC simples (3 cores ou monocromático em marca d'água).<br>• Respeitar 20% de respiro ao redor do arco.<br>• Usar a cor de cada editoria apenas em tags, detalhes e filetes de capa.</p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;">
+          <span class="mono" style="color:var(--brasa);display:block;margin-bottom:10px;">✕ NUNCA FAZER</span>
+          <p style="font-size:14px;color:#CFC8BC;line-height:1.65;">• Nunca aplicar degradê neon, efeito 3D ou sombra pesada no símbolo.<br>• Nunca esticar, inclinar ou deslocar o ponto REC do eixo central.<br>• Nunca colar blocos grandes de Barro Brasa e Turquesa IA lado a lado.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="light-band" id="empresas">
+    <div class="container b2b-grid">
+      <div>
+        <span class="mono b2b-kicker">● OCA STUDIO PARA EMPRESAS (VISÃO B2B)</span>
+        <h2 class="b2b-title">Levamos o nosso motor de IA para a sua marca.</h2>
+        <p class="b2b-text">Não vendemos teoria sobre IA: nós produzimos, testamos e publicamos todos os dias. No braço corporativo do Oca Studio, ajudamos empresas a criar séries, vídeos, personagens e pipelines proprietários de conteúdo com IA — com direção criativa brasileira de verdade.</p>
+        <a class="b2b-btn" href="#">Em breve · Projetos sob medida</a>
+      </div>
+      <div class="b2b-cards">
+        <div class="b2b-card">
+          <h4>Conteúdo &amp; Animação</h4>
+          <p>Vídeos curtos, campanhas e séries animadas com identidade própria e velocidade de estúdio nativo em IA.</p>
+        </div>
+        <div class="b2b-card">
+          <h4>Personagens de Marca</h4>
+          <p>Criação de mascotes e IPs recorrentes consistentes em visual, voz e narrativa em múltiplos formatos.</p>
+        </div>
+        <div class="b2b-card">
+          <h4>Workflow &amp; Treinamento</h4>
+          <p>Estruturação de pipeline de IA sob medida para times de marketing e criação produzirem mais sem perder qualidade.</p>
+        </div>
+        <div class="b2b-card">
+          <h4>Direção Humana</h4>
+          <p>Roteiro, ritmo, retenção e acabamento editorial — a ferramenta acelera, quem assina a qualidade é o olhar humano.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot-inner">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <svg width="26" height="21" viewBox="30 84 540 432" fill="none"><path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#F4F0E8"/><circle cx="300" cy="412" r="38" fill="#E8432D"/></svg>
+        <span class="mono" style="color:#F4F0E8;">OCA STUDIO</span>
+      </div>
+      <span class="mono">RAIZ BRASILEIRA · FUTURO EM MOVIMENTO</span>
+      <span>© 2026 Oca Studio · Brasil</span>
+    </div>
+  </footer>
+  <script>
+    function copyHex(hex, btn) {
+      navigator.clipboard && navigator.clipboard.writeText(hex);
+      const span = btn.querySelector('span');
+      const prev = span.textContent;
+      span.textContent = 'COPIADO: ' + hex;
+      span.style.color = '#1AE8B8';
+      setTimeout(() => { span.textContent = prev; span.style.color = ''; }, 1400);
+    }
+  </script>
+</body>
+</html>

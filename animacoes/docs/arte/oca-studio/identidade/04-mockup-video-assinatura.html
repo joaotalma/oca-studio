@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Oca Studio — Moldura de Assinatura nos Vídeos (16:9 e 9:16)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1600px;
+    background: #0D0C0B;
+    color: #F4F0E8;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    padding: 44px 48px;
+    overflow: hidden;
+  }
+  .hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #242220;
+    margin-bottom: 28px;
+  }
+  .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #9E988E;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+  }
+  .sub {
+    font-size: 14px;
+    color: #A6A096;
+    max-width: 520px;
+    text-align: right;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 1.55fr 0.72fr;
+    gap: 32px;
+    align-items: start;
+  }
+  .col-left {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .label-row {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #9E988E;
+    margin-bottom: 10px;
+  }
+  /* 16:9 Video Frame */
+  .frame-169 {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    border: 1px solid #2B2825;
+    background:
+      radial-gradient(circle at 30% 40%, rgba(212,161,83,0.16), transparent 55%),
+      radial-gradient(circle at 78% 65%, rgba(232,67,45,0.14), transparent 50%),
+      linear-gradient(180deg, #1B1917 0%, #11100E 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  /* Subtle safe-margin guide */
+  .safe-guide {
+    position: absolute;
+    inset: 28px;
+    border: 1px dashed rgba(244,240,232,0.16);
+    border-radius: 8px;
+    pointer-events: none;
+  }
+  /* Top-left Editorial Pill (optional intro 3s) */
+  .vid-pill {
+    position: absolute;
+    top: 38px;
+    left: 42px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(13,12,11,0.72);
+    border: 1px solid rgba(244,240,232,0.16);
+    backdrop-filter: blur(8px);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: #F4F0E8;
+  }
+  /* Top-right Watermark (persistent, 40% opacity) */
+  .vid-wm {
+    position: absolute;
+    top: 38px;
+    right: 42px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 0.42;
+  }
+  .vid-wm span {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+  }
+  /* Scene placeholder focal area */
+  .scene-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: rgba(244,240,232,0.4);
+  }
+  .scene-center span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  /* Subtitle bar (never blocks eyes/action) */
+  .sub-box {
+    position: absolute;
+    left: 50%;
+    bottom: 42px;
+    transform: translateX(-50%);
+    background: rgba(13,12,11,0.84);
+    border-bottom: 2px solid #E8432D;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #F4F0E8;
+    white-space: nowrap;
+  }
+  /* Endcard / Vinheta (2.5s) */
+  .endcard {
+    background: #0D0C0B;
+    border: 1px solid #2A2724;
+    border-radius: 16px;
+    padding: 22px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .end-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex: 1;
+  }
+  .end-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    margin-bottom: 5px;
+  }
+  .end-sub {
+    font-size: 12.5px;
+    color: #A6A096;
+    line-height: 1.45;
+  }
+  .end-specs {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    flex-shrink: 0;
+  }
+  .spec-chip {
+    background: #171614;
+    border: 1px solid #2A2724;
+    padding: 6px 12px;
+    border-radius: 8px;
+    color: #D2CCC1;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  /* 9:16 Vertical Frame (Shorts / Reels / TikTok) */
+  .frame-916 {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    max-height: 700px;
+    border-radius: 26px;
+    border: 2px solid #2E2B28;
+    background:
+      radial-gradient(circle at 50% 35%, rgba(232,67,45,0.18), transparent 55%),
+      linear-gradient(180deg, #1B1917 0%, #0E0D0C 100%);
+    position: relative;
+    overflow: hidden;
+    margin: 0 auto;
+  }
+  .v-wm {
+    position: absolute;
+    top: 34px;
+    right: 26px;
+    opacity: 0.45;
+  }
+  .v-pill {
+    position: absolute;
+    top: 34px;
+    left: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(13,12,11,0.72);
+    border: 1px solid rgba(244,240,232,0.18);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+  .v-ui-right {
+    position: absolute;
+    right: 16px;
+    bottom: 130px;
+    width: 44px;
+    height: 190px;
+    border: 1px dashed rgba(232,67,45,0.45);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    writing-mode: vertical-rl;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    color: rgba(232,67,45,0.8);
+    letter-spacing: 0.1em;
+  }
+  .v-ui-bot {
+    position: absolute;
+    left: 16px;
+    right: 70px;
+    bottom: 20px;
+    height: 92px;
+    border: 1px dashed rgba(232,67,45,0.45);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9.5px;
+    color: rgba(232,67,45,0.8);
+    letter-spacing: 0.08em;
+  }
+  .v-sub {
+    position: absolute;
+    left: 24px;
+    right: 76px;
+    bottom: 146px;
+    background: rgba(13,12,11,0.86);
+    border-left: 3px solid #E8432D;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+</style>
+</head>
+<body>
+  <div class="hdr">
+    <div>
+      <div class="kicker">OCA STUDIO · GUIA DE APLICAÇÃO EM VÍDEO</div>
+      <h1>Moldura de Assinatura &amp; Marca d'Água</h1>
+    </div>
+    <div class="sub">Discreta durante a história (para não competir com os 3 primeiros segundos nem com a ação) e inesquecível na vinheta final.</div>
+  </div>
+
+  <div class="layout">
+    <div class="col-left">
+      <div>
+        <div class="label-row">
+          <span>YOUTUBE HORIZONTAL · 16:9 (1920×1080)</span>
+          <span>MARCA D'ÁGUA BRANCA · 40% OPACIDADE · CANTO SUPERIOR DIREITO</span>
+        </div>
+        <div class="frame-169">
+          <div class="safe-guide"></div>
+          <div class="vid-pill"><span style="width:7px;height:7px;border-radius:50%;background:#E8432D;display:inline-block;"></span>COTIDIANO · EP.02</div>
+          <div class="vid-wm">
+            <svg width="28" height="22" viewBox="30 84 540 432" fill="none"><path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#FFFFFF"/><circle cx="300" cy="412" r="38" fill="#FFFFFF"/></svg>
+            <span>OCA</span>
+          </div>
+          <div class="scene-center">
+            <span>ÁREA LIVRE PARA A CENA E ATUAÇÃO DO PERSONAGEM</span>
+            <span style="font-size:10.5px;opacity:0.7;">(NUNCA SOBREPOR OLHO, MÃO OU PISTA VISUAL)</span>
+          </div>
+          <div class="sub-box">“E foi aí que o saldo caiu pra treze e vinte.”</div>
+        </div>
+      </div>
+
+      <div class="endcard">
+        <div class="end-left">
+          <svg width="64" height="51" viewBox="30 84 540 432" fill="none"><path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#F4F0E8"/><circle cx="300" cy="412" r="38" fill="#E8432D"/></svg>
+          <div>
+            <div class="end-title">VINHETA FINAL (1,5s — 2,5s)</div>
+            <div class="end-sub">Fundo Carvão Quente (#0D0C0B) · O ponto REC pulsa 1× com som de clique/fogo suave · Sem abertura longa (preserva retenção nos 3s iniciais!).</div>
+          </div>
+        </div>
+        <div class="end-specs">
+          <span class="spec-chip">INTRO: 0s (DIRETO NA CENA)</span>
+          <span class="spec-chip">OUTRO: 2s LIMPO</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="label-row">
+        <span>SHORTS / REELS / TIKTOK · 9:16</span>
+        <span>ZONA SEGURA DE UI</span>
+      </div>
+      <div class="frame-916">
+        <div class="v-pill"><span style="width:6px;height:6px;border-radius:50%;background:#E8432D;display:inline-block;"></span>OCA STUDIO</div>
+        <div class="v-wm">
+          <svg width="30" height="24" viewBox="30 84 540 432" fill="none"><path d="M 34 512 C 34 244 142 88 300 88 C 458 88 566 244 566 512 L 393 512 L 393 352 A 93 93 0 0 0 207 352 L 207 512 Z" fill="#FFFFFF"/><circle cx="300" cy="412" r="38" fill="#FFFFFF"/></svg>
+        </div>
+        <div class="scene-center" style="top:-60px;">
+          <span style="text-align:center;padding:0 36px;line-height:1.5;">ROSTO &amp; AÇÃO PRINCIPAL<br>NO TERÇO SUPERIOR / CENTRO</span>
+        </div>
+        <div class="v-sub">Legenda curta com barra da editoria — acima da UI nativa</div>
+        <div class="v-ui-right">BOTÕES REDE SOCIAL</div>
+        <div class="v-ui-bot">LEGENDA / NOME DO CANAL DA PLATAFORMA</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

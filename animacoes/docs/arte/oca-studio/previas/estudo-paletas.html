@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Oca Studio — Estudo de Paletas (Oca REC)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1600px;
+    background: #121314;
+    color: #F4F3EF;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    padding: 44px;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #26282A;
+  }
+  .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8E9296;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .sub {
+    font-size: 15px;
+    color: #A0A4A8;
+    text-align: right;
+    max-width: 480px;
+    line-height: 1.45;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .card {
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #26282A;
+    background: #181A1C;
+    display: flex;
+    flex-direction: column;
+  }
+  .card-head {
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #26282A;
+  }
+  .card-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 4px;
+  }
+  .card-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .card-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.14);
+    color: #D4D7DA;
+  }
+  .stage-row {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    height: 300px;
+  }
+  .stage-dark, .stage-light {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 24px;
+  }
+  .stage-label {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.55;
+  }
+  .logo-lockup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+  .wordmark {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 700;
+    font-size: 21px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .wordmark-sm {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .mini-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 22px;
+  }
+  .avatar-circle {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pill-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 9px 14px;
+    border-radius: 999px;
+  }
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding: 18px 24px 20px;
+    background: #141618;
+    border-top: 1px solid #26282A;
+  }
+  .swatch {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .swatch-chip {
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .swatch-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #EAECEF;
+  }
+  .swatch-hex {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: #8E9296;
+  }
+  .card-foot {
+    padding: 0 24px 20px;
+    background: #141618;
+    font-size: 13px;
+    color: #A6AAAE;
+    line-height: 1.45;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <div class="kicker">OCA STUDIO · Símbolo Aprovado (Oca REC Vetorial) · Estudo de Paletas</div>
+    <h1>4 Combinações Orgânico-Tech</h1>
+  </div>
+  <div class="sub">Mesmo símbolo vetorial <b>Oca REC</b> aplicado em 4 territórios de cor pensados para unir canal de animações brasileiras + produtora de IA para empresas.</div>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<script>
+function ocaSvg(archColor, dotColor, size) {
+  return `<svg width="${size}" height="${Math.round(size * 0.785)}" viewBox="30 80 540 432" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M 34 508 C 34 240 142 84 300 84 C 458 84 566 240 566 508 L 393 508 L 393 348 A 93 93 0 0 0 207 348 L 207 508 Z" fill="${archColor}"/>
+    <circle cx="300" cy="408" r="38" fill="${dotColor}"/>
+  </svg>`;
+}
+
+const palettes = [
+  {
+    num: "PALETA 01",
+    title: "Amazônia Volt",
+    tag: "Bio-Luz · Energia FlyMedia",
+    darkBg: "#080B09",
+    darkSurface: "#121A15",
+    lightBg: "#F3F4EF",
+    darkArch: "#F3F4EF",
+    darkDot: "#C2FF2E",
+    lightArch: "#080B09",
+    lightDot: "#18794E",
+    btnBg: "#C2FF2E",
+    btnText: "#080B09",
+    accent2: "#1B6B47",
+    swatches: [
+      { name: "Breu Mata", hex: "#080B09" },
+      { name: "Algodão", hex: "#F3F4EF" },
+      { name: "Vagalume Volt", hex: "#C2FF2E" },
+      { name: "Floresta", hex: "#1B6B47" },
+    ],
+    desc: "Alta voltagem tech com raiz de mata brasileira. Contraste brutal em dark mode, YouTube e apresentações de IA; no modo claro, o verde-floresta segura a legibilidade com elegância."
+  },
+  {
+    num: "PALETA 02",
+    title: "Ipê & Cobalto",
+    tag: "Modernismo BR · B2B + Canal",
+    darkBg: "#0A0B0F",
+    darkSurface: "#141722",
+    lightBg: "#F5F2EB",
+    darkArch: "#F5F2EB",
+    darkDot: "#FFC929",
+    lightArch: "#0A0B0F",
+    lightDot: "#2952FF",
+    btnBg: "#FFC929",
+    btnText: "#0A0B0F",
+    accent2: "#2952FF",
+    swatches: [
+      { name: "Noite Estúdio", hex: "#0A0B0F" },
+      { name: "Areia Quente", hex: "#F5F2EB" },
+      { name: "Amarelo Ipê", hex: "#FFC929" },
+      { name: "Azul Cobalto", hex: "#2952FF" },
+    ],
+    desc: "Brasil moderno sem clichê. O Amarelo Ipê explode em thumbnails e vídeos no fundo escuro; o Azul Cobalto entra como sinal de tecnologia, dados e confiança corporativa."
+  },
+  {
+    num: "PALETA 03",
+    title: "Barro & Turquesa",
+    tag: "Terra + Silício · Autoral",
+    darkBg: "#0E0C0B",
+    darkSurface: "#1B1715",
+    lightBg: "#F4EFE6",
+    darkArch: "#F4EFE6",
+    darkDot: "#1AE8B8",
+    lightArch: "#0E0C0B",
+    lightDot: "#D95D39",
+    btnBg: "#1AE8B8",
+    btnText: "#0E0C0B",
+    accent2: "#D95D39",
+    swatches: [
+      { name: "Carvão Quente", hex: "#0E0C0B" },
+      { name: "Linho Cru", hex: "#F4EFE6" },
+      { name: "Turquesa IA", hex: "#1AE8B8" },
+      { name: "Barro Oca", hex: "#D95D39" },
+    ],
+    desc: "A síntese literal de Orgânico-Tech: o barro quente da arquitetura brasileira equilibrado pela luz turquesa digital da IA. Visual muito autoral e diferenciado."
+  },
+  {
+    num: "PALETA 04",
+    title: "Cinema & Pau-Brasil",
+    tag: "Atemporal · A24 / Produtora",
+    darkBg: "#09090A",
+    darkSurface: "#161618",
+    lightBg: "#F4F3EF",
+    darkArch: "#F4F3EF",
+    darkDot: "#F03224",
+    lightArch: "#09090A",
+    lightDot: "#F03224",
+    btnBg: "#F03224",
+    btnText: "#F4F3EF",
+    accent2: "#C89B54",
+    swatches: [
+      { name: "Preto Cinema", hex: "#09090A" },
+      { name: "Papel Osso", hex: "#F4F3EF" },
+      { name: "Pau-Brasil REC", hex: "#F03224" },
+      { name: "Ocre Latão", hex: "#C89B54" },
+    ],
+    desc: "Sóbria, cinematográfica e à prova do tempo. O ponto vermelho funciona como o REC universal de gravação; o Ocre Latão aquece materiais editoriais e propostas comerciais."
+  }
+];
+
+const grid = document.getElementById('grid');
+for (const p of palettes) {
+  const el = document.createElement('div');
+  el.className = 'card';
+  el.innerHTML = `
+    <div class="card-head">
+      <div>
+        <div class="card-num">${p.num}</div>
+        <div class="card-title">${p.title}</div>
+      </div>
+      <div class="card-tag">${p.tag}</div>
+    </div>
+    <div class="stage-row">
+      <div class="stage-dark" style="background:${p.darkBg}; color:${p.darkArch};">
+        <span class="stage-label">PRINCIPAL · DARK</span>
+        <div class="logo-lockup">
+          ${ocaSvg(p.darkArch, p.darkDot, 152)}
+          <div class="wordmark">OCA STUDIO</div>
+        </div>
+        <div class="mini-row">
+          <div class="avatar-circle" style="background:${p.darkSurface}; border:1px solid rgba(255,255,255,0.12);">
+            ${ocaSvg(p.darkArch, p.darkDot, 30)}
+          </div>
+          <div class="pill-btn" style="background:${p.btnBg}; color:${p.btnText};">● PRODUZIDO COM IA</div>
+        </div>
+      </div>
+      <div class="stage-light" style="background:${p.lightBg}; color:${p.lightArch};">
+        <span class="stage-label">EDITORIAL / B2B · LIGHT</span>
+        <div class="logo-lockup">
+          ${ocaSvg(p.lightArch, p.lightDot, 108)}
+          <div class="wordmark-sm">OCA STUDIO</div>
+        </div>
+        <div class="mini-row">
+          <div class="pill-btn" style="background:${p.lightArch}; color:${p.lightBg};">PROPOSTA B2B</div>
+        </div>
+      </div>
+    </div>
+    <div class="swatches">
+      ${p.swatches.map(s => `
+        <div class="swatch">
+          <div class="swatch-chip" style="background:${s.hex};"></div>
+          <div class="swatch-name">${s.name}</div>
+          <div class="swatch-hex">${s.hex}</div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="card-foot">${p.desc}</div>
+  `;
+  grid.appendChild(el);
+}
+</script>
+</body>
+</html>

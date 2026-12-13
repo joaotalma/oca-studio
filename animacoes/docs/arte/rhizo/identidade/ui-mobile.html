@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Rhizo — UI Mobile Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Shippori+Mincho:wght@500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0A0A;
+    --surface: #141414;
+    --border: #252525;
+    --text: #F5F5F3;
+    --muted: #8A8A85;
+    --ok: #4ADE80;
+    --warn: #E0A85A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 348px;
+    height: 752px;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .phone {
+    width: 348px;
+    height: 752px;
+    padding: 46px 22px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #1C1C1C;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand img {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+  .title {
+    font-family: "Shippori Mincho", serif;
+    font-size: 24px;
+    font-weight: 500;
+  }
+  .pill {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    color: var(--ok);
+    background: rgba(74,222,128,0.1);
+    border: 1px solid rgba(74,222,128,0.28);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 20px;
+    flex: 1;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 16px 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: "IBM Plex Mono", monospace;
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 7px;
+  }
+  .dot.ok { background: var(--ok); }
+  .dot.warn { background: var(--warn); }
+  .card-body {
+    font-size: 14px;
+    line-height: 1.48;
+    color: #E6E6E0;
+  }
+  .tags {
+    display: flex;
+    gap: 6px;
+    margin-top: 2px;
+  }
+  .tag {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10.5px;
+    color: #B4B4AE;
+    background: #1C1C1C;
+    border: 1px solid #2A2A2A;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .input-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #141414;
+    border: 1px solid #2B2B2B;
+    border-radius: 14px;
+    padding: 13px 14px;
+    margin-top: 16px;
+  }
+  .placeholder {
+    font-size: 13.5px;
+    color: #70706B;
+  }
+  .send {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--text);
+    color: #0A0A0A;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .home-ind {
+    width: 110px;
+    height: 4px;
+    border-radius: 99px;
+    background: #3A3A38;
+    margin: 14px auto 0;
+  }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div>
+    <div class="top">
+      <div class="brand">
+        <img src="../app/rhizo-app-icon-1024.png" alt="Rhizo">
+        <span class="title">Inbox</span>
+      </div>
+      <span class="pill">● ativo</span>
+    </div>
+
+    <div class="stack">
+      <div class="card">
+        <div class="card-head"><span><span class="dot ok"></span>broto · agora</span><span>#arte</span></div>
+        <div class="card-body">Logo 根 fechado em P&amp;B concêntrico. Aplicar no app e na Lousa.</div>
+        <div class="tags"><span class="tag">[[Oca_Studio]]</span><span class="tag">[[Rhizo]]</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span><span class="dot warn"></span>ponte sugerida</span><span>2 conexões</span></div>
+        <div class="card-body">Ligar identidade visual monocromática com o tema escuro da Lousa.</div>
+        <div class="tags"><span class="tag">[[Lousa]]</span><span class="tag">[[HomeLab]]</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span><span class="dot ok"></span>ritual semanal</span><span>S4</span></div>
+        <div class="card-body">3 rascunhos prontos para organizar no grafo.</div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="input-bar">
+      <span class="placeholder">Anotar ideia no Inbox...</span>
+      <span class="send">↑</span>
+    </div>
+    <div class="home-ind"></div>
+  </div>
+</div>
+</body>
+</html>
